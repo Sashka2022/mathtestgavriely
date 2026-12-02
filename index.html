@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+</head>
+<body>
+<title>מחוון מיפוי מתמטיקה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: sticky app bar + tabbed workspace; grading grid scrolls inside its own frame */
+:root{
+  --bg:#eef2f4; --surface:#ffffff; --surface-2:#f5f8f9; --line:#d5dee2; --fg:#14232b; --muted:#566872;
+  --accent:#0f5e73; --accent-soft:#d8ecf1; --accent-fg:#ffffff;
+  --s4:#1f8a54; --s3:#2b8a80; --s2:#b9770c; --s1:#c8641c; --s0:#cc3d3d; --sx:#8a979e;
+  --s4-bg:#d9f1e3; --s3-bg:#d6efec; --s2-bg:#fbecd2; --s1-bg:#fbe0cd; --s0-bg:#f8dcdc; --sx-bg:#e8edef;
+  --hi:#1f8a54; --hi-bg:#cdebd9; --mid:#b9770c; --mid-bg:#f7e5c2; --lo:#c23a3a; --lo-bg:#f6d3d3;
+  --d-num:#0f5e73; --d-frac:#7a4fb3; --d-geo:#b3563a; --d-prob:#3f7d2c;
+  --font-display:'Rubik','Assistant',system-ui,sans-serif; --font-body:'Assistant','Rubik',system-ui,sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1719; --surface:#172226; --surface-2:#1c2a2f; --line:#2c3d43; --fg:#e4edf0; --muted:#97a9b0;
+  --accent:#5cc0d6; --accent-soft:#16363f; --accent-fg:#06222a;
+  --s4:#4fc485; --s3:#5fc4b8; --s2:#eab04f; --s1:#f08a4b; --s0:#ef7373; --sx:#7f8f96;
+  --s4-bg:#173a28; --s3-bg:#15393a; --s2-bg:#3e2e10; --s1-bg:#45281a; --s0-bg:#432020; --sx-bg:#243237;
+  --hi:#4fc485; --hi-bg:#173a28; --mid:#eab04f; --mid-bg:#3e2e10; --lo:#ef7373; --lo-bg:#432020;
+  --d-num:#5cc0d6; --d-frac:#b08ae6; --d-geo:#e48b6c; --d-prob:#86c56f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1719; --surface:#172226; --surface-2:#1c2a2f; --line:#2c3d43; --fg:#e4edf0; --muted:#97a9b0;
+  --accent:#5cc0d6; --accent-soft:#16363f; --accent-fg:#06222a;
+  --s4:#4fc485; --s3:#5fc4b8; --s2:#eab04f; --s1:#f08a4b; --s0:#ef7373; --sx:#7f8f96;
+  --s4-bg:#173a28; --s3-bg:#15393a; --s2-bg:#3e2e10; --s1-bg:#45281a; --s0-bg:#432020; --sx-bg:#243237;
+  --hi:#4fc485; --hi-bg:#173a28; --mid:#eab04f; --mid-bg:#3e2e10; --lo:#ef7373; --lo-bg:#432020;
+  --d-num:#5cc0d6; --d-frac:#b08ae6; --d-geo:#e48b6c; --d-prob:#86c56f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5;direction:rtl}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.2}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:17px;flex:none}
+.brand h1{font-size:19px;font-weight:700}
+.brand small{display:block;color:var(--muted);font-size:12.5px}
+.spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--sx)}
+.chip.ok .dot{background:var(--s4)} .chip.warn .dot{background:var(--s1)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-block:0 0;scrollbar-width:none}
+.tabs button{border:0;background:none;padding:10px 14px;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;white-space:nowrap;font-family:var(--font-display);font-size:14.5px}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs button:disabled{opacity:.4;cursor:default}
+main{padding-block:22px 60px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.panel h2{font-size:17px;margin-bottom:12px}
+.muted{color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;font-weight:700}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.ghost{background:none}
+.btn.danger{color:var(--lo)}
+.btn.sm{padding:4px 10px;font-size:13.5px}
+input[type=text],select,textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+textarea{width:100%;min-height:110px;resize:vertical}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13.5px}
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;text-align:right}
+.ccard.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.ccard h3{font-size:16px}
+.ccard .meta{display:flex;gap:10px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.gtag{font-family:var(--font-display);font-weight:700;font-size:12px;padding:1px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:26px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:10px;align-items:center}
+.notice{background:var(--s1-bg);border:1px solid var(--s1);border-radius:8px;padding:10px 14px;font-size:14px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;font-family:var(--font-display);font-weight:700;font-size:13px}
+.v4{background:var(--s4-bg);color:var(--s4)} .v3{background:var(--s3-bg);color:var(--s3)} .v2{background:var(--s2-bg);color:var(--s2)} .v1{background:var(--s1-bg);color:var(--s1)} .v0{background:var(--s0-bg);color:var(--s0)}
+.vX{background:repeating-linear-gradient(135deg,var(--sx-bg) 0 4px,var(--surface) 4px 8px);color:var(--sx)}
+/* grading grid */
+.scroller{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table.gt{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.gt th,.gt td{border-bottom:1px solid var(--line);padding:0;text-align:center}
+.gt thead th{position:sticky;background:var(--surface);z-index:2}
+.gt thead tr:first-child th{top:0;height:30px;font-family:var(--font-display);font-size:12px;font-weight:700;color:#fff;padding:0 6px;white-space:nowrap}
+.gt thead tr:nth-child(2) th{top:30px;height:30px;font-size:12.5px;font-weight:700;color:var(--muted);min-width:36px}
+.gt .namecol{position:sticky;right:0;z-index:1;background:var(--surface);text-align:right;padding:0 12px;min-width:150px;max-width:200px;border-left:1px solid var(--line);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt thead .namecol{z-index:3}
+.gt td.c{width:38px;height:38px}
+.cell{width:32px;height:30px;border-radius:6px;border:1px solid transparent;background:var(--surface-2);font-family:var(--font-display);font-weight:700;font-size:14px;margin:3px}
+.cell:hover{border-color:var(--accent)}
+.cell:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.gt .dstart{border-right:2px solid var(--line)}
+.gt td.pc{font-weight:700;font-size:13px;padding:0 8px;white-space:nowrap}
+.pc.hi{color:var(--hi)} .pc.mid{color:var(--mid)} .pc.lo{color:var(--lo)}
+.qh{cursor:help}
+.pop{position:fixed;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:10px;width:270px;max-width:calc(100vw - 32px)}
+.pop .qt{font-weight:700;font-size:13.5px}
+.pop .ans{font-size:13px;color:var(--muted);margin:4px 0 8px}
+.pop .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pop .opts button{border:1px solid var(--line);border-radius:8px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--surface)}
+.pop .opts button b{font-family:var(--font-display);font-size:16px}
+.pop .opts button small{font-size:11px;color:var(--muted);line-height:1.15;text-align:center}
+.pop .opts button.on{outline:2px solid var(--accent)}
+/* map */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.tile .k{font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.tile .v{font-family:var(--font-display);font-size:26px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:13px;color:var(--muted)}
+.dbars{display:flex;flex-direction:column;gap:12px}
+.dbar{display:grid;grid-template-columns:170px 1fr 52px;gap:12px;align-items:center}
+.dbar .nm{font-weight:700;display:flex;align-items:center;gap:8px}
+.dbar .nm i{width:10px;height:10px;border-radius:3px;flex:none}
+.track{height:22px;border-radius:6px;background:var(--surface-2);overflow:hidden;display:flex}
+.track span{display:block;height:100%}
+.dbar .pct{font-family:var(--font-display);font-weight:800;text-align:left;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.dbar{grid-template-columns:1fr 46px}.dbar .track{grid-column:1/-1;grid-row:2}}
+table.hm{border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums}
+.hm th{font-size:12.5px;color:var(--muted);font-weight:700;padding:4px 6px;white-space:nowrap}
+.hm th.rn{text-align:right;color:var(--fg);position:sticky;right:0;background:var(--surface);z-index:1}
+.hm td{min-width:56px;height:34px;text-align:center;border-radius:6px;font-weight:700;font-size:13.5px}
+.hm td.hi{background:var(--hi-bg);color:var(--hi)} .hm td.mid{background:var(--mid-bg);color:var(--mid)} .hm td.lo{background:var(--lo-bg);color:var(--lo)} .hm td.na{background:var(--surface-2);color:var(--muted)}
+.flag{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:999px;background:var(--s2-bg);color:var(--s2);margin-inline-start:6px;vertical-align:middle}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.grp{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--surface);border-top:4px solid var(--dc)}
+.grp h3{font-size:15px;margin-bottom:4px}
+.grp ul{margin:6px 0 0;padding-inline-start:18px}
+.qstrip{display:flex;flex-wrap:wrap;gap:6px}
+.qchip{min-width:52px;border-radius:8px;padding:5px 6px;text-align:center;font-size:12px;font-weight:700;border:1px solid var(--line)}
+.qchip b{display:block;font-family:var(--font-display);font-size:15px}
+.qchip.hi{background:var(--hi-bg);color:var(--hi);border-color:transparent} .qchip.mid{background:var(--mid-bg);color:var(--mid);border-color:transparent} .qchip.lo{background:var(--lo-bg);color:var(--lo);border-color:transparent} .qchip.na{color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:6px 12px;font-weight:700;font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.sublist{display:flex;flex-direction:column;gap:8px}
+.subrow{display:grid;grid-template-columns:1fr 110px 44px;gap:10px;align-items:center;font-size:14px}
+.mini{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.mini span{display:block;height:100%}
+.keytable{width:100%;border-collapse:collapse;font-size:14px}
+.keytable th,.keytable td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top}
+.keytable th{font-size:12.5px;color:var(--muted)}
+.keytable .ans{font-weight:700;direction:rtl;unicode-bidi:plaintext}
+.dpill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.xs{overflow-x:auto}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:30}
+.confirm{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+@media (prefers-reduced-motion:no-preference){.cell,.btn{transition:border-color .12s,background .12s}}
+
+/* skill-level additions */
+.gt thead tr:nth-child(2) th.qnum{top:30px;height:26px;font-size:12.5px;font-weight:800;color:var(--fg);background:var(--surface-2)}
+.gt thead tr:nth-child(3) th{position:sticky;top:56px;background:var(--surface);z-index:2;height:118px;vertical-align:bottom;padding:4px 0;min-width:38px}
+.gt th.sk span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;max-height:112px;overflow:hidden;text-overflow:ellipsis;display:inline-block}
+.gt .qstart{border-right:1px dashed var(--line)}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.st.hi{background:var(--hi-bg);color:var(--hi)} .st.mid{background:var(--mid-bg);color:var(--mid)} .st.lo{background:var(--lo-bg);color:var(--lo)} .st.na{background:var(--surface-2);color:var(--muted)}
+.skm th.vn{vertical-align:bottom;padding:4px 2px;width:64px;min-width:64px;max-width:64px;white-space:normal;line-height:1.2}
+
+.skm .lnk{border:0;background:none;padding:0;font-weight:700;color:var(--fg);font-size:12px;white-space:normal;word-break:break-word}
+.skm .lnk:hover{color:var(--accent);text-decoration:underline}
+.skm td{min-width:38px;height:30px;font-size:12.5px}
+.skm th.rn{min-width:190px;font-size:13.5px}
+.skm tr.dh th.rn{padding-top:12px;font-family:var(--font-display);font-size:14px}
+.skm tr.dh td{height:30px;font-weight:800;outline:2px solid var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
+.skm td.avgc{outline:1.5px solid var(--line)}
+.skm td.cntc{color:var(--lo);background:none}
+.skrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 46px;gap:10px;align-items:center;font-size:14px}
+.skrow .dd,.skd .dd{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:7px}
+.track.sm{height:12px}
+.skd h3{font-size:15.5px;margin-bottom:8px}
+.skline{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+@media (max-width:640px){.skline{grid-template-columns:minmax(0,1fr)}}
+.skname{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.itchips{display:flex;flex-wrap:wrap;gap:6px}
+.itc{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--surface-2);border-radius:8px;padding:3px 8px 3px 4px}
+.itc .sw{width:22px;height:22px;font-size:12.5px;background:var(--sx-bg);color:var(--sx)}
+.allq{display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:8px;color:var(--muted)}
+.keytable tr.qfirst td{border-top:2px solid var(--line)}
+.lock[hidden],#app[hidden]{display:none!important}
+.lock{min-height:100%;display:grid;place-items:center;padding-block:60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lockbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.lockbox .mark{margin:0 auto;width:48px;height:48px;font-size:24px;border-radius:12px}
+.lockbox input{text-align:center;font-size:22px;letter-spacing:.4em;padding:10px}
+.exp{position:relative}
+.exp summary{list-style:none;cursor:pointer}.exp summary::-webkit-details-marker{display:none}
+.expmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:8;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;width:290px;max-width:calc(100vw - 32px);display:flex;flex-direction:column}
+.expmenu button{border:0;background:none;text-align:right;padding:8px 10px;border-radius:8px;display:flex;flex-direction:column;gap:1px}
+.expmenu button:hover{background:var(--surface-2)}.expmenu small{color:var(--muted);font-size:12.5px}
+.mgr{display:flex;flex-direction:column;gap:6px}
+.mrow{display:grid;grid-template-columns:minmax(0,260px) 80px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.mrow{grid-template-columns:minmax(0,1fr) auto}.mbtns{grid-column:1/-1}}
+.mcount{font-size:13px}.btn:disabled{opacity:.45;cursor:default}
+.gt thead tr:nth-child(2) th.ih{top:30px;height:28px;font-size:12.5px;font-weight:800;color:var(--fg);background:var(--surface-2);cursor:help;min-width:38px}
+.gt th.ih.hl{background:var(--accent);color:var(--accent-fg)}
+.gt th.dpc{top:0;font-size:11.5px;line-height:1.15;padding:0 6px}
+.gt th.final{background:var(--fg);color:var(--bg)}
+.gt td.final{font-family:var(--font-display);font-size:16px;font-weight:800}
+.infobar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;min-height:42px;padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);font-size:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 98px);z-index:4}
+.onehead{margin-bottom:12px}.onehead select{min-width:180px}
+.finalbox{display:flex;flex-direction:column;align-items:center;padding:6px 16px;border-radius:10px;line-height:1.1}
+.finalbox b{font-family:var(--font-display);font-size:28px}.finalbox small{font-size:12px;font-weight:700}
+.finalbox.hi{background:var(--hi-bg);color:var(--hi)}.finalbox.mid{background:var(--mid-bg);color:var(--mid)}.finalbox.lo{background:var(--lo-bg);color:var(--lo)}.finalbox.na{background:var(--surface-2);color:var(--muted)}
+table.onet{width:100%;border-collapse:collapse;font-size:14px}
+.onet th,.onet td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+.onet thead th{font-size:12.5px;color:var(--muted)}
+.onet tr.odh th{padding-top:14px;font-family:var(--font-display);font-size:15px;border-bottom:2px solid var(--line)}
+.sbs{display:flex;gap:4px;flex-wrap:nowrap}
+.sb{width:34px;height:32px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-family:var(--font-display);font-weight:800;font-size:14px}
+.sb:hover{border-color:var(--accent)}.sb.on{border-color:transparent;box-shadow:0 0 0 2px var(--accent)}.sb.clr{color:var(--muted)}
+.skm tr.fin th.rn{font-size:15px;color:var(--fg)}.skm tr.fin td{font-size:15px}
+table.sumt{width:100%;border-collapse:separate;border-spacing:0 3px;font-variant-numeric:tabular-nums;font-size:14px}
+.sumt th{font-size:12.5px;color:var(--muted);padding:4px 8px;font-weight:700;text-align:center;line-height:1.2}
+.sumt th small{font-weight:600}
+.sumt thead th.hi{color:var(--hi)}.sumt thead th.mid{color:var(--mid)}.sumt thead th.lo{color:var(--lo)}
+.sumt th.n,.sumt td.n{text-align:right;color:var(--fg);font-size:14px;font-weight:600;min-width:170px}
+.sumt td{padding:4px 8px;text-align:center}
+.sumt td.sc{border-radius:6px;white-space:nowrap}
+.sumt td.sc b{font-family:var(--font-display);font-size:16px}.sumt td.sc span{font-size:12px;opacity:.75}.sumt td.sc small{display:block;font-size:12px;font-weight:700}
+.sumt td.sc.hi{background:var(--hi-bg);color:var(--hi)}.sumt td.sc.mid{background:var(--mid-bg);color:var(--mid)}.sumt td.sc.lo{background:var(--lo-bg);color:var(--lo)}
+.sumt td.sa{font-weight:800}.sumt td.sa.hi{color:var(--hi)}.sumt td.sa.mid{color:var(--mid)}.sumt td.sa.lo{color:var(--lo)}
+.sumt .sbar{min-width:120px}
+.sumt tr.sdh th.n{font-family:var(--font-display);font-size:15px;font-weight:800;padding-top:12px}
+@media (max-width:640px){.sumt .sbar{display:none}}
+.err{color:var(--lo);font-weight:700;font-size:14px}
+</style>
+
+<div id="lock" class="lock"><form id="lockForm" class="lockbox">
+  <div class="mark">∑</div><h1 style="font-size:20px">מחוון מיפוי מתמטיקה</h1>
+  <label for="lockPass" class="muted">הקלידו סיסמה כדי להיכנס</label>
+  <input id="lockPass" type="password" inputmode="numeric" autocomplete="off">
+  <div id="lockErr" class="err" hidden>הסיסמה שגויה. נסו שוב.</div>
+  <button class="btn primary" type="submit">כניסה</button>
+</form></div>
+<div id="app" hidden>
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><div class="mark">∑</div><div><h1>מחוון מיפוי מתמטיקה</h1><small>כיתות ד׳–ו׳ · מבדקי מיפוי דו־לשוניים</small></div></div>
+    <div class="spacer"></div>
+    <span id="clsLabel" class="chip" hidden></span>
+    <span id="storeChip" class="chip"><i class="dot"></i><span>מתחבר…</span></span>
+  </div>
+  <div class="wrap"><nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-tab="classes" aria-selected="true">כיתות</button>
+    <button role="tab" data-tab="grade">הזנת ציונים</button>
+    <button role="tab" data-tab="map">מפת כיתה ומיומנויות</button>
+    <button role="tab" data-tab="student">דוח תלמיד</button>
+    <button role="tab" data-tab="key">מפתח ומיפוי</button>
+  </nav></div>
+</header>
+<main class="wrap" id="main"></main>
+<div class="pop" id="pop" hidden></div>
+<div class="toast" id="toast" hidden></div>
+</div>
+
+<script>
+/* ---------------- skills, domains, tests ---------------- */
+const DOMAINS={
+ num:{name:"מספרים ופעולות חשבון",short:"מספרים",color:"var(--d-num)"},
+ frac:{name:"שברים ועשרוניים",short:"שברים",color:"var(--d-frac)"},
+ geo:{name:"גאומטריה ומדידות",short:"גאומטריה",color:"var(--d-geo)"},
+ prob:{name:"בעיות ונתונים",short:"בעיות",color:"var(--d-prob)"}
+};
+const DKEYS=["num","frac","geo","prob"];
+const SKILLS={
+ pv:["num","ערך המקום","פירוק מספר לפי ערך המקום, טבלת מקום, זיהוי ערך של ספרה."],
+ cmp:["num","השוואה וסידור מספרים","השוואה ספרה מול ספרה מהמקום הגבוה, ישר המספרים."],
+ numline:["num","ישר המספרים","קפיצות קבועות על ישר המספרים, מציאת המרווח."],
+ add:["num","חיבור במאונך (עם המרה)","יישור לפי ערך המקום והמרה בין יחידות, עשרות ומאות."],
+ sub:["num","חיסור במאונך (עם פריטה)","פריטה, כולל פריטה דרך אפס, ובדיקה בחיבור."],
+ mulfact:["num","לוח הכפל","תרגול לוח הכפל והקשר בין כפל לחילוק."],
+ mulmulti:["num","כפל רב־ספרתי","כפל בפירוק (חוק הפילוג) ואלגוריתם הכפל במאונך."],
+ divbasic:["num","חילוק בעזרת לוח הכפל","חילוק כפעולה הפוכה לכפל."],
+ divlong:["num","חילוק ארוך","אלגוריתם החילוק הארוך צעד אחר צעד, ובדיקה בכפל."],
+ divrem:["num","חילוק עם שארית","חלוקה לקבוצות שוות והבנת השארית."],
+ missing:["num","מספר חסר (פעולה הפוכה)","מציאת נעלם בעזרת הפעולה ההפוכה."],
+ order:["num","סדר פעולות חשבון","כפל וחילוק לפני חיבור וחיסור, משמאל לימין."],
+ paren:["num","סדר פעולות עם סוגריים","מחשבים קודם את מה שבתוך הסוגריים."],
+ est:["num","אומדן ועיגול","עיגול המספרים לפני החישוב, ובדיקת סבירות."],
+ prime:["num","מספרים ראשוניים","מציאת מחלקים, ההבדל בין ראשוני לפריק."],
+ pow:["num","חזקות","חזקה ככפל חוזר, ולא ככפל הבסיס במעריך."],
+ seq:["num","סדרות וחוקיות","זיהוי הכלל (הפרש קבוע או כפל) וניסוחו במילים."],
+ frrep:["frac","זיהוי שבר מציור","המונה הוא מספר החלקים הצבועים, המכנה הוא מספר כל החלקים השווים."],
+ frsimp:["frac","צמצום שברים","חלוקת המונה והמכנה במחלק משותף."],
+ frequiv:["frac","שברים שווים (הרחבה)","כפל המונה והמכנה באותו מספר."],
+ frcmp:["frac","השוואת שברים","מכנה שווה, מונה שווה, השוואה לחצי."],
+ fradd:["frac","חיבור וחיסור שברים במכנה שווה","מחברים או מחסרים את המונים, והמכנה נשאר."],
+ fraddu:["frac","חיבור וחיסור שברים במכנים שונים","מציאת מכנה משותף לפני החישוב."],
+ frqty:["frac","שבר מתוך כמות","מחלקים במכנה וכופלים במונה, בעזרת ציור."],
+ dec:["frac","המרת שבר לעשרוני","עשיריות ומאיות, הרחבה למכנה 10 או 100."],
+ decops:["frac","חיבור וחיסור עשרוניים","יישור הנקודה העשרונית והשלמת אפסים."],
+ deccmp:["frac","השוואת עשרוניים","השוואה לפי ערך המקום אחרי הנקודה (0.7 = 0.70)."],
+ shapes:["geo","זיהוי ושיום צורות","מיון צורות לפי צלעות וזוויות, אוצר מילים גאומטרי."],
+ angles:["geo","סוגי זוויות","השוואה לזווית ישרה (פינת דף)."],
+ props:["geo","מקבילים ואלכסונים","המושגים מקבילים ואלכסון, שרטוט בסרגל."],
+ symmetry:["geo","סימטריה","שיקוף על דף משבצות, ספירת משבצות מהציר."],
+ area:["geo","שטח","ספירת משבצות והנוסחה אורך × רוחב."],
+ perim:["geo","היקף","סכום כל הצלעות, וההבדל בין שטח להיקף."],
+ volume:["geo","נפח תיבה","בנייה מקוביות, אורך × רוחב × גובה."],
+ time:["geo","שעון ומשך זמן","קריאת שעון מחוגים, ציר זמן לחישוב משך."],
+ units:["geo","יחידות מידה","המרות: מטר וס״מ, שעה ודקות, ק״ג וגרם."],
+ wp1:["prob","בעיה מילולית חד־שלבית","הבנת הסיפור, ציור ובחירת הפעולה המתאימה."],
+ wpm:["prob","בעיה מילולית רב־שלבית","פירוק לשלבים, ציור ותרגיל לכל שלב."],
+ money:["prob","כסף ועודף","מחיר כולל ועודף, חישוב עם עשרוניים."],
+ graph:["prob","קריאת גרף","קריאת הצירים וזיהוי הערך הגבוה."],
+ graphops:["prob","חישוב מנתוני גרף","סכום והפרש מתוך הנתונים בגרף."],
+ avg:["prob","ממוצע","סכום הנתונים חלקי מספר הנתונים."],
+ probab:["prob","הסתברות","השוואת כמויות: מה סביר יותר."]
+};
+const SK=id=>({id,d:SKILLS[id][0],name:SKILLS[id][1],rec:SKILLS[id][2]});
+// Q(number, domain, title, [expression, answer, skill]...)
+const Q=(n,d,t,...items)=>({n,d,t,items});
+const TESTS={
+ g3:{label:"מבדק כיתה ד׳",forCls:"ד",src:"המבדק שנערך בפועל בכיתה ד׳ (תוכן ברמת ג׳)",q:[
+  Q(1,"num","חשבו",["38 + 47","85","add"],["92 − 56","36","sub"],["7 × 8","56","mulfact"],["54 : 6","9","divbasic"]),
+  Q(2,"num","השלימו מספרים חסרים",["6 × ☐ = 42","7","missing"],["☐ − 25 = 40","65","missing"],["32 : ☐ = 8","4","missing"]),
+  Q(3,"num","ערך הספרה המודגשת",["3742 (הספרה 7)","700","pv"]),
+  Q(4,"num","סדרו מהקטן לגדול",["2405, 2450, 2045, 2504","2045, 2405, 2450, 2504","cmp"]),
+  Q(5,"num","השלימו את ישר המספרים",["0, 100, 200, ☐, 400","300","numline"]),
+  Q(6,"num","חשבו במאונך",["467 + 285","752","add"],["803 − 276 (פריטה דרך אפס)","527","sub"]),
+  Q(7,"num","כפל וחילוק עם שארית",["24 × 3","72","mulmulti"],["29 : 4","7 שארית 1","divrem"]),
+  Q(8,"num","המשיכו את הסדרה",["125, 150, 175, ☐, ☐","200, 225","seq"]),
+  Q(9,"frac","איזה חלק צבוע",["מלבן בן 4 חלקים, 1 צבוע","1/4","frrep"]),
+  Q(10,"frac","הקיפו שליש מהעיגולים",["⅓ מתוך 12 עיגולים","4","frqty"]),
+  Q(11,"frac","צבעו חצי מהמלבן",["½ ממלבן של 8 משבצות","4 משבצות","frrep"]),
+  Q(12,"geo","הקיפו את כל המשולשים",["צורות A–E","A, C, E","shapes"]),
+  Q(13,"geo","הקיפו את הזווית הישרה",["זוויות A–E","B","angles"]),
+  Q(14,"geo","הקיפו את הקווים המקבילים",["זוגות קווים A–E","B","props"]),
+  Q(15,"geo","מה השעה",["שעון מחוגים","5:30","time"]),
+  Q(16,"geo","השלימו יחידות מידה",["מטר אחד = ☐ ס״מ","100","units"],["שעה אחת = ☐ דקות","60","units"],["ק״ג אחד = ☐ גרם","1000","units"]),
+  Q(17,"prob","כדורים בקופסאות",["4 קופסאות, 6 כדורים בכל אחת","24","wp1"]),
+  Q(18,"prob","חלוקת עפרונות",["20 עפרונות ל־5 ילדים","4","wp1"]),
+  Q(19,"prob","גרף ספרים",["מי קרא הכי הרבה?","נועה","graph"],["כמה קראו מישה ואחמד יחד?","7","graphops"]),
+  Q(20,"prob","תפוחים בחנות",["30 − 12 + 8","26","wpm"])]},
+ g4:{label:"מבדק כיתה ה׳",forCls:"ה",src:"המבדק שנערך בפועל בכיתה ה׳ (תוכן ברמת ד׳)",q:[
+  Q(1,"num","ערך הספרה המודגשת",["364,215 (הספרה 6)","60,000","pv"]),
+  Q(2,"num","השלימו סימן > < =",["45,010 ☐ 45,100","<","cmp"],["90,000 ☐ 9 × 10,000","=","cmp"],["125,300 ☐ 123,500",">","cmp"]),
+  Q(3,"num","חיבור וחיסור",["14,725 + 8396","23,121","add"],["30,000 − 12,568","17,432","sub"]),
+  Q(4,"num","כפל וחילוק",["126 × 24","3024","mulmulti"],["864 : 6","144","divlong"],["357 : 7","51","divlong"]),
+  Q(5,"num","סדר פעולות חשבון",["8 + 4 × 6","32","order"],["(8 + 4) × 6","72","paren"],["48 : 6 + 7","15","order"]),
+  Q(6,"num","הקיפו תוצאה קרובה",["398 × 21 ≈","8000","est"]),
+  Q(7,"num","הקיפו מספרים ראשוניים",["2, 4, 7, 9, 11, 15","2, 7, 11","prime"]),
+  Q(8,"num","חשבו חזקות",["3²","9","pow"],["2³","8","pow"],["5²","25","pow"]),
+  Q(9,"frac","כתבו את השבר הצבוע",["מלבן: 3 מתוך 4","3/4","frrep"],["משבצות: 4 מתוך 6","4/6","frrep"]),
+  Q(10,"frac","השלימו שברים שווים",["1/2 = ☐/8","4","frequiv"],["2/3 = ☐/6","4","frequiv"]),
+  Q(11,"frac","השוו שברים",["3/8 ☐ 5/8","<","frcmp"],["1/3 ☐ 1/6",">","frcmp"]),
+  Q(12,"frac","חשבו שברים",["2/7 + 3/7","5/7","fradd"],["5/6 − 2/6","3/6","fradd"]),
+  Q(13,"frac","רבע מהתלמידים",["¼ מתוך 24","6","frqty"]),
+  Q(14,"geo","ציירו את שני האלכסונים",["מלבן","אלכסונים בין קודקודים נגדיים","props"]),
+  Q(15,"geo","שטח והיקף",["שטח מלבן 8 × 3","24 סמ״ר","area"],["היקף מלבן 8 × 3","22 ס״מ","perim"]),
+  Q(16,"geo","השלימו באופן סימטרי",["ציור על דף משבצות","שיקוף מדויק","symmetry"]),
+  Q(17,"geo","נפח תיבה",["5 × 4 × 3","60 סמ״ק","volume"]),
+  Q(18,"geo","משך הסרט",["14:35 עד 16:10","שעה ו־35 דקות","time"]),
+  Q(19,"prob","גרף ספרייה",["כמה הגיעו בסך הכול?","40","graphops"],["בכמה יותר בשלישי מבשני?","7","graphops"]),
+  Q(20,"prob","מחברות בקופסאות",["8 × 24 − 35","157","wpm"]),
+  Q(21,"prob","איזה כדור סביר יותר",["7 צבועים, 3 לבנים","צבוע","probab"])]},
+ g6:{label:"מבדק כיתה ו׳",forCls:"ו",src:"המבדק שנערך בפועל בכיתה ו׳ (מפתח שהוכן כאן, יש לאמת)",q:[
+  Q(1,"num","ערך הספרה המודגשת",["2,753,918 (הספרה 5)","50,000","pv"]),
+  Q(2,"num","השלימו סימן > < =",["45,060 ☐ 45,600","<","cmp"],["0.7 ☐ 0.65",">","deccmp"],["6 × 1000 + 40 ☐ 6040","=","pv"]),
+  Q(3,"num","חיבור וחיסור",["28,457 + 16,968","45,425","add"],["50,000 − 23,784","26,216","sub"]),
+  Q(4,"num","כפל וחילוק",["48 × 25","1200","mulmulti"],["936 : 8","117","divlong"],["136 × 7","952","mulmulti"],["1470 : 6","245","divlong"],["245 × 32","7840","mulmulti"]),
+  Q(5,"num","סדר פעולות חשבון",["36 + 4 × 7 − 10","54","order"],["(36 + 4) × (7 − 2)","200","paren"],["60 − 24 : 4 × 3","42","order"]),
+  Q(6,"num","המשיכו את הסדרות",["125, 250, 500, ☐, ☐","1000, 2000","seq"],["2000, 1750, 1500, ☐, ☐","1250, 1000","seq"]),
+  Q(7,"frac","חלק צבוע כשבר מצומצם",["4 מתוך 6","2/3","frsimp"],["9 מתוך 12","3/4","frsimp"]),
+  Q(8,"frac","השוו שברים",["3/4 ☐ 5/8",">","frcmp"],["5/6 ☐ 7/8","<","frcmp"]),
+  Q(9,"frac","חיבור וחיסור שברים",["1/4 + 3/8","5/8","fraddu"],["5/6 − 1/3","1/2","fraddu"]),
+  Q(10,"frac","שבר מתוך כמות",["¾ מתוך 20","15","frqty"],["⅔ מתוך 18","12","frqty"],["⅖ מתוך 35","14","frqty"]),
+  Q(11,"frac","כתבו כמספר עשרוני",["37/100","0.37","dec"],["3/4","0.75","dec"],["2/5","0.4","dec"]),
+  Q(12,"frac","חיבור וחיסור עשרוניים",["4.75 + 2.38","7.13","decops"],["8.2 − 3.65","4.55","decops"],["6 − 2.45","3.55","decops"]),
+  Q(13,"geo","שמות הצורות",["צורות A, B, C","מקבילית ; טרפז ; ריבוע מסובב (מעוין)","shapes"]),
+  Q(14,"geo","סוגי זוויות",["זוויות A–F","קהה ; חדה ; ישרה ; ישרה ; חדה ; קהה","angles"]),
+  Q(15,"geo","שטח צבוע",["משבצות של 1 סמ״ר","16 סמ״ר","area"]),
+  Q(16,"geo","היקף המלבן",["7.5 × 4","23 ס״מ","perim"]),
+  Q(17,"prob","מחברות ועטים",["כמה עלתה הקנייה?","38 ₪","money"],["כמה עודף?","12 ₪","money"]),
+  Q(18,"prob","גרף ספרים",["מי קרא הכי הרבה?","מישה","graph"],["בכמה מישה יותר מאחמד?","5","graphops"],["ממוצע לילד","5.5","avg"])]}
+};
+const GRADE_ORDER=["g3","g4","g6"];
+const CLS_TO_TEST={"ד":"g3","ה":"g4","ו":"g6"};
+const HL=["א","ב","ג","ד","ה","ו"];
+// flatten items: id, label, q, idx
+for(const k in TESTS){const t=TESTS[k];t.items=[];t.q.forEach(q=>{q.ids=[];q.items.forEach((it,i)=>{const multi=q.items.length>1;const id=multi?q.n+"."+(i+1):String(q.n);
+  const o={id,lab:q.n+(multi?HL[i]:""),q,i,expr:it[0],ans:it[1],sk:it[2],d:q.d};q.ids.push(id);t.items.push(o)})});
+  t.skills=[...new Set(t.items.map(x=>x.sk))].sort((a,b)=>DKEYS.indexOf(SKILLS[a][0])-DKEYS.indexOf(SKILLS[b][0]))}
+const SCALE=[
+ {v:"4",lab:"מלא",long:"הצליח באופן מלא"},
+ {v:"3",lab:"ברובו",long:"הצליח ברובו"},
+ {v:"2",lab:"חלקי",long:"הצלחה חלקית"},
+ {v:"1",lab:"מועט",long:"הצלחה מועטה"},
+ {v:"0",lab:"לא הצליח",long:"לא הצליח"},
+ {v:"",lab:"ניקוי",long:"ללא ציון"}
+];
+const VALID=["4","3","2","1","0"];
+const STATUS={hi:"שולט",mid:"שליטה חלקית",lo:"לא שולט",na:"לא נבדק"};
+
+/* ---------------- helpers ---------------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const lvl=p=>p==null?"na":p>=75?"hi":p>=50?"mid":"lo";
+const pctTxt=p=>p==null?"—":Math.round(p)+"%";
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2200)}
+
+function studentStats(st,test){
+  const sc=st.scores||{};const acc={};const dacc={};let sum=0,n=0;const cnt={"4":0,"3":0,"2":0,"1":0,"0":0};
+  DKEYS.forEach(k=>dacc[k]={sum:0,n:0});
+  for(const it of test.items){
+    const v=sc[it.id];if(v==null||v===""||!VALID.includes(v))continue;cnt[v]++;
+    const x=+v;dacc[it.d].sum+=x;dacc[it.d].n++;sum+=x;n++;
+    (acc[it.sk]||(acc[it.sk]={sum:0,n:0}));acc[it.sk].sum+=x;acc[it.sk].n++;
+  }
+  const p=o=>o&&o.n?o.sum/(o.n*4)*100:null;
+  const dom={};DKEYS.forEach(k=>dom[k]=p(dacc[k]));
+  const sk={};test.skills.forEach(k=>sk[k]=p(acc[k]));
+  const filled=Object.values(cnt).reduce((a,b)=>a+b,0);
+  return {dom,sk,total:p({sum,n}),cnt,n,filled};
+}
+
+/* ---------------- storage backends ---------------- */
+const LS_KEY="mahvan-math-v2";
+function lsRead(){try{return JSON.parse(localStorage.getItem(LS_KEY))||{classes:{}}}catch(e){return {classes:{}}}}
+function lsWrite(d){try{localStorage.setItem(LS_KEY,JSON.stringify(d))}catch(e){}}
+function localBackend(){
+  let data=lsRead();const subsC=new Set();const subsS=new Map();
+  const emitC=()=>{const list=Object.entries(data.classes).map(([id,c])=>({id,...c.meta}));subsC.forEach(f=>f(list))};
+  const emitS=cid=>{const f=subsS.get(cid);if(!f)return;const c=data.classes[cid];const list=c?Object.entries(c.students||{}).map(([id,s])=>({id,...s})):[];f.forEach(fn=>fn(list))};
+  return {kind:"local",
+    subscribeClasses(cb){subsC.add(cb);setTimeout(emitC);return()=>subsC.delete(cb)},
+    subscribeStudents(cid,cb){if(!subsS.has(cid))subsS.set(cid,new Set());subsS.get(cid).add(cb);setTimeout(()=>emitS(cid));return()=>subsS.get(cid).delete(cb)},
+    async saveClass(c){const {id,...meta}=c;data.classes[id]=data.classes[id]||{students:{}};data.classes[id].meta=meta;lsWrite(data);emitC()},
+    async deleteClass(cid){delete data.classes[cid];lsWrite(data);emitC();emitS(cid)},
+    async saveStudent(cid,s){const {id,...rest}=s;if(!data.classes[cid])return;data.classes[cid].students[id]=rest;lsWrite(data);emitS(cid);emitC()},
+    async deleteStudent(cid,sid){if(data.classes[cid]){delete data.classes[cid].students[sid];lsWrite(data);emitS(cid)}}
+  };
+}
+function dbBackend(db){
+  return {kind:"db",
+    subscribeClasses(cb,err){return db.collection("classes").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()})),s.metadata),err)},
+    subscribeStudents(cid,cb,err){return db.collection("classes/"+cid+"/students").onSnapshot(s=>cb(s.docs.map(d=>({id:d.id,...d.data()})),s.metadata),err)},
+    async saveClass(c){const {id,...meta}=c;await db.doc("classes/"+id).set(meta)},
+    async deleteClass(cid,students){for(const s of students||[])await db.doc("classes/"+cid+"/students/"+s.id).delete();await db.doc("classes/"+cid).delete()},
+    async saveStudent(cid,s){const {id,...rest}=s;await db.doc("classes/"+cid+"/students/"+id).set(rest)},
+    async deleteStudent(cid,sid){await db.doc("classes/"+cid+"/students/"+sid).delete()}
+  };
+}
+
+/* ---------------- state ---------------- */
+const S={backend:null,classes:[],classesLoaded:false,cid:null,students:[],studentsLoaded:false,tab:"classes",
+  mapMode:"skills",sel:null,readonly:false,unsubS:null,keyGrade:null,applyAll:false};
+try{const p=JSON.parse(localStorage.getItem("mahvan-ui")||"{}");if(p.cid)S.cid=p.cid;if(p.tab)S.tab=p.tab}catch(e){}
+function saveUI(){try{localStorage.setItem("mahvan-ui",JSON.stringify({cid:S.cid,tab:S.tab}))}catch(e){}}
+const cls=()=>S.classes.find(c=>c.id===S.cid);
+const testKey=c=>TESTS[c?.test]?c.test:(CLS_TO_TEST[c?.clsGrade]||"g3");
+const testOf=c=>TESTS[testKey(c)];
+const clsLabel=c=>{const t=testOf(c);return c?.clsGrade&&c.clsGrade!==t.forCls?"כיתה "+c.clsGrade+"׳ · "+t.label:t.label};
+const sortedStudents=()=>[...S.students].sort((a,b)=>String(a.name).localeCompare(String(b.name),"he"));
+
+function setChip(kind,text){const c=$("#storeChip");c.className="chip "+kind;c.querySelector("span").textContent=text}
+function handleErr(e){
+  console.warn(e);
+  if(e&&e.code==="invalid_argument"){S.readonly=true;toast("אין לך הרשאת עריכה בכלי הזה");render()}
+  else if(e&&e.code==="quota_exceeded")toast("מקום האחסון מלא. מחקו כיתות ישנות.");
+  else toast("השמירה נכשלה. נסו שוב.");
+}
+const q={};
+function queueSave(st){const k=S.cid+"/"+st.id;const e=q[k]||(q[k]={busy:false,dirty:false});e.latest=st;e.cid=S.cid;e.dirty=true;if(!e.busy)flush(k)}
+async function flush(k){const e=q[k];e.busy=true;while(e.dirty){e.dirty=false;try{await S.backend.saveStudent(e.cid,e.latest)}catch(err){handleErr(err);break}}e.busy=false}
+
+/* ---------------- boot ---------------- */
+async function boot(){
+  render();
+  let be=null;
+  if(window.claude&&typeof window.claude.use==="function"){
+    try{const db=await window.claude.use("db");if(db)be=dbBackend(db)}catch(e){}
+    try{const u=await window.claude.use("user");if(u&&u.can){const w=await u.can("data.write");if(w===false)S.readonly=true}}catch(e){}
+  }
+  if(!be){be=localBackend();setChip("warn","נשמר בדפדפן הזה בלבד")}
+  else setChip(S.readonly?"warn":"ok",S.readonly?"צפייה בלבד":"שמירה משותפת לצוות");
+  S.backend=be;
+  const timer=setTimeout(()=>{if(!S.classesLoaded)setChip("warn","השרת לא עונה עדיין…")},10000);
+  be.subscribeClasses((list,meta)=>{
+    S.classes=list;S.classesLoaded=true;
+    if(!meta||!meta.fromCache){clearTimeout(timer);if(be.kind==="db")setChip(S.readonly?"warn":"ok",S.readonly?"צפייה בלבד":"שמירה משותפת לצוות")}
+    if(S.cid&&!cls()&&(!meta||!meta.fromCache)){S.cid=null;if(S.tab!=="key")S.tab="classes"}
+    if(S.cid&&!S.unsubS)openClass(S.cid,true);else render();
+  },e=>{handleErr(e);setChip("warn","אין חיבור לנתונים")});
+}
+function openClass(cid,keepTab){
+  if(S.unsubS){try{S.unsubS()}catch(e){}S.unsubS=null}
+  S.cid=cid;S.students=[];S.studentsLoaded=false;S.sel=null;S.keyGrade=null;
+  if(!keepTab)S.tab="grade";saveUI();render();
+  if(!cid)return;
+  S.unsubS=S.backend.subscribeStudents(cid,list=>{S.students=list;S.studentsLoaded=true;if(S.sel&&!list.find(s=>s.id===S.sel))S.sel=null;render()},handleErr);
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>{const t=b.dataset.tab;b.setAttribute("aria-selected",String(t===S.tab));b.disabled=["grade","map","student"].includes(t)&&!cls()});
+  const c=cls();const lab=$("#clsLabel");if(c){lab.hidden=false;lab.textContent=c.name+" · "+clsLabel(c)}else lab.hidden=true;
+  const m=$("#main");const active=document.activeElement;const focusKey=active&&active.dataset&&active.dataset.fk;
+  const scs=[...m.querySelectorAll(".scroller,.xs")].map(e=>[e.scrollTop,e.scrollLeft]);
+  if(!S.backend){m.innerHTML=`<div class="empty">טוען נתונים…</div>`;return}
+  const view={classes:vClasses,grade:vGrade,map:vMap,student:vStudent,key:vKey}[S.tab]||vClasses;
+  m.innerHTML=view();
+  [...m.querySelectorAll(".scroller,.xs")].forEach((e,i)=>{if(scs[i]){e.scrollTop=scs[i][0];e.scrollLeft=scs[i][1]}});
+  if(focusKey){const el=m.querySelector(`[data-fk="${CSS.escape(focusKey)}"]`);if(el)el.focus({preventScroll:true})}
+}
+const legend=()=>`<div class="legend">${SCALE.slice(0,5).map(o=>`<span><i class="sw v${o.v}">${o.v}</i>${o.long}</span>`).join("")}</div>`;
+const statusChip=p=>`<span class="st ${lvl(p)}">${STATUS[lvl(p)]}</span>`;
+
+function vClasses(){
+  const ro=S.readonly;
+  const cards=S.classes.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(c=>`
+    <div class="ccard ${c.id===S.cid?"sel":""}">
+      <div class="row" style="justify-content:space-between"><h3>${esc(c.name)}</h3><span class="gtag">${esc(clsLabel(c))}</span></div>
+      <div class="meta"><span>${c.id===S.cid&&S.studentsLoaded?S.students.length+" תלמידים":""}</span><span>${c.demo?"כיתת דוגמה":""}</span></div>
+      <div class="row"><button class="btn primary sm" data-act="open" data-id="${esc(c.id)}">פתיחה</button>
+        ${ro?"":`<button class="btn ghost sm" data-act="askRenC" data-id="${esc(c.id)}">שינוי שם</button><span data-confirm-wrap="${esc(c.id)}"><button class="btn ghost sm danger" data-act="askdel" data-id="${esc(c.id)}">מחיקה</button></span>`}</div>
+      <div data-ren-wrap="${esc(c.id)}"></div>
+    </div>`).join("");
+  return `<div class="stack">
+    ${ro?`<div class="notice">יש לך הרשאת צפייה בלבד. כדי להזין ציונים, בקשו מבעלי הקישור הרשאת עריכה.</div>`:""}
+    <section class="panel"><h2>הכיתות שלי</h2>
+      ${!S.classesLoaded?`<div class="empty">טוען כיתות…</div>`:S.classes.length?`<div class="grid-cards">${cards}</div>`:
+       `<div class="empty"><b>עדיין אין כיתות.</b><span>בחרו כיתה למטה, והמבדק המתאים ייבחר אוטומטית. אפשר גם לפתוח כיתת דוגמה כדי לראות את המיפוי.</span></div>`}
+    </section>
+    ${ro?"":`<section class="panel"><h2>כיתה חדשה</h2>
+      <form id="newClass" class="stack" style="gap:12px">
+        <div class="row" style="align-items:flex-end">
+          <label class="f" style="flex:0 1 130px">כיתה<select id="ncCls">${["ד","ה","ו"].map(g=>`<option value="${g}">כיתה ${g}׳</option>`).join("")}</select></label>
+          <label class="f" style="flex:1 1 200px">מקבילה או קבוצה (לא חובה)<input type="text" id="ncName" placeholder="לדוגמה: 2, או קבוצת עולים"></label>
+          <label class="f" style="flex:0 1 200px">המבדק שנערך<select id="ncTest">${GRADE_ORDER.map(g=>`<option value="${g}" ${g==="g3"?"selected":""}>${TESTS[g].label}</option>`).join("")}</select></label>
+        </div>
+        <label class="f">שמות התלמידים (שם אחד בכל שורה, אפשר להדביק מאקסל)<textarea id="ncStudents" placeholder="דניאל כהן&#10;אנה פטרובה&#10;מיכאל לוי"></textarea></label>
+        <div class="row"><button class="btn primary" type="submit">יצירת כיתה</button><button class="btn ghost" type="button" data-act="demo">פתיחת כיתת דוגמה</button><label class="btn ghost" for="restoreFile" style="cursor:pointer">שחזור מקובץ גיבוי</label><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+      </form></section>`}
+  </div>`;
+}
+
+const gradeWord=p=>p==null?"":p>=90?"מצוין":p>=75?"טוב מאוד":p>=60?"טוב":p>=50?"מספיק":"דורש חיזוק";
+function mgrPanel(studs){return `<section class="panel"><h2>ניהול תלמידים</h2>
+      ${studs.length?`<div class="mgr">${studs.map(s=>{const n=Object.keys(s.scores||{}).length;return `<div class="mrow" data-row="${esc(s.id)}">
+        <input type="text" id="nm-${esc(s.id)}" value="${esc(s.name)}" aria-label="שם התלמיד/ה">
+        <span class="muted mcount">${n} ציונים</span>
+        <div class="row mbtns" data-confirm-wrap="s-${esc(s.id)}">
+          <button class="btn sm" data-act="renS" data-id="${esc(s.id)}">שמירת שם</button>
+          <button class="btn sm ghost" data-act="askClrS" data-id="${esc(s.id)}" ${n?"":"disabled"}>ניקוי ציונים</button>
+          <button class="btn sm ghost danger" data-act="askdelS" data-id="${esc(s.id)}">מחיקה</button>
+        </div></div>`}).join("")}</div>
+      <p class="muted" style="font-size:13px;margin:8px 0 0">לתיקון ציון לוחצים על המשבצת שלו ובוחרים ציון אחר, או "ניקוי" כדי למחוק אותו.</p>`:""}
+      <h3 style="font-size:15px;margin:16px 0 8px">הוספת תלמידים</h3>
+      <form id="addStudents" class="stack" style="gap:10px"><textarea id="asNames" placeholder="שם אחד בכל שורה"></textarea><div><button class="btn primary" type="submit">הוספה</button></div></form>
+    </section>`}
+function vGrade(){
+  const c=cls();if(!c)return "";const t=testOf(c);const ro=S.readonly;const studs=sortedStudents();
+  const mode=S.gmode||"table";
+  const head=`<div class="row" style="justify-content:space-between">
+      <div><h2 style="font-size:20px">${esc(c.name)} · ${esc(clsLabel(c))}</h2><div class="muted" style="font-size:13.5px">ציון לכל סעיף מ־<b>0</b> (לא הצליח) עד <b>4</b> (הצלחה מלאה). אפשר ללחוץ או להקליד את הספרה, והסמן עובר לסעיף הבא. הציון הסופי מחושב לבד.</div></div>
+      <div class="row"><div class="seg" role="group"><button data-gmode="table" aria-pressed="${mode==="table"}">כל הכיתה</button><button data-gmode="one" aria-pressed="${mode==="one"}">תלמיד אחד</button></div>${exportMenu()}</div>
+    </div>${legend()}`;
+  if(!S.studentsLoaded)return `<div class="stack">${head}<div class="empty">טוען תלמידים…</div></div>`;
+  if(!studs.length)return `<div class="stack">${head}<div class="empty"><b>אין עדיין תלמידים בכיתה.</b><span>הוסיפו שמות למטה, שם אחד בכל שורה.</span></div>${ro?"":mgrPanel(studs)}</div>`;
+  if(mode==="one")return `<div class="stack">${head}${vOne(t,studs)}${ro?"":mgrPanel(studs)}</div>`;
+  const groups=DKEYS.map(k=>({k,qs:t.q.filter(x=>x.d===k)})).filter(g=>g.qs.length);
+  const nItems=g=>g.qs.reduce((a,x)=>a+x.items.length,0);
+  const tail=groups.map(g=>`<th rowspan="2" class="dpc" style="background:${DOMAINS[g.k].color}">${DOMAINS[g.k].short}<br>%</th>`).join("")+`<th rowspan="2" class="dpc final">ציון<br>סופי</th>`;
+  const h1=`<th class="namecol" rowspan="2">תלמיד/ה</th>`+groups.map(g=>`<th colspan="${nItems(g)}" style="background:${DOMAINS[g.k].color}" class="dstart">${DOMAINS[g.k].name}</th>`).join("")+tail;
+  const h2=groups.map(g=>g.qs.map((x,qi)=>x.ids.map((id,i)=>{const it=t.items.find(z=>z.id===id);return `<th class="ih ${i===0?(qi===0?"dstart":"qstart"):""}" data-i="${id}">${esc(it.lab)}</th>`}).join("")).join("")).join("");
+  const rows=studs.map(s=>{const st=studentStats(s,t);
+    const cells=groups.map(g=>g.qs.map((x,qi)=>x.ids.map((id,i)=>{const v=(s.scores||{})[id]??"";const it=t.items.find(z=>z.id===id);
+      return `<td class="c ${i===0?(qi===0?"dstart":"qstart"):""}"><button class="cell ${v!==""?"v"+v:""}" data-fk="${esc(s.id)}:${id}" data-s="${esc(s.id)}" data-i="${id}" aria-label="${esc(s.name)}, סעיף ${esc(it.lab)}, ${esc(SKILLS[it.sk][1])}: ${v===""?"ללא ציון":v}">${v}</button></td>`}).join("")).join("")).join("");
+    return `<tr><th class="namecol" scope="row" title="${esc(s.name)}">${esc(s.name)}</th>${cells}${groups.map(g=>`<td class="pc ${lvl(st.dom[g.k])}">${pctTxt(st.dom[g.k])}</td>`).join("")}<td class="pc final ${lvl(st.total)}">${st.total==null?"—":Math.round(st.total)}</td></tr>`}).join("");
+  return `<div class="stack">${head}
+    <div class="infobar" id="infobar" aria-live="polite"><span class="muted">העבירו את העכבר על משבצת או על מספר סעיף כדי לראות מה הוא בודק.</span></div>
+    <div class="scroller"><table class="gt"><thead><tr>${h1}</tr><tr>${h2}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${ro?"":mgrPanel(studs)}
+  </div>`;
+}
+function infoFor(id){const t=testOf(cls());const it=t.items.find(z=>z.id===id);if(!it)return "";
+  return `<b>סעיף ${esc(it.lab)}</b><span class="dpill" style="background:${DOMAINS[it.d].color}">${esc(SKILLS[it.sk][1])}</span><span><bdi>${esc(it.expr)}</bdi></span><span class="muted">תשובה: <b>${esc(it.ans)}</b></span><span class="muted">${esc(it.q.t)}</span>`}
+function vOne(t,studs){
+  if(!S.oneSel||!studs.find(s=>s.id===S.oneSel))S.oneSel=studs[0].id;
+  const idx=studs.findIndex(s=>s.id===S.oneSel);const s=studs[idx];const st=studentStats(s,t);const sc=s.scores||{};
+  const nav=`<div class="row onehead"><button class="btn sm" data-act="oneNav" data-d="-1" ${idx===0?"disabled":""}>→ הקודם</button>
+    <select id="oneStudent">${studs.map(x=>`<option value="${esc(x.id)}" ${x.id===s.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select>
+    <button class="btn sm" data-act="oneNav" data-d="1" ${idx===studs.length-1?"disabled":""}>הבא ←</button>
+    <span class="spacer"></span><div class="finalbox ${lvl(st.total)}"><small>ציון סופי</small><b>${st.total==null?"—":Math.round(st.total)}</b><small>${gradeWord(st.total)}</small></div></div>`;
+  const body=DKEYS.map(d=>{const its=t.items.filter(i=>i.d===d);if(!its.length)return "";
+    return `<tr class="odh"><th colspan="5" style="color:${DOMAINS[d].color}">${DOMAINS[d].name} <span class="muted">· ${pctTxt(st.dom[d])}</span></th></tr>`+its.map(i=>{const v=sc[i.id]??"";return `<tr>
+      <td class="ol"><b>${esc(i.lab)}</b></td><td><bdi>${esc(i.expr)}</bdi></td><td class="muted">${esc(i.ans)}</td><td><span class="dpill" style="background:${DOMAINS[d].color}">${esc(SKILLS[i.sk][1])}</span></td>
+      <td><div class="sbs">${["0","1","2","3","4"].map(x=>`<button class="sb ${v===x?"on v"+x:""}" data-s="${esc(s.id)}" data-i="${i.id}" data-val="${x}" aria-label="ציון ${x}" aria-pressed="${v===x}">${x}</button>`).join("")}<button class="sb clr" data-s="${esc(s.id)}" data-i="${i.id}" data-val="" aria-label="ניקוי" ${v===""?"disabled":""}>⌫</button></div></td></tr>`}).join("")}).join("");
+  return `<section class="panel">${nav}<div class="xs"><table class="onet"><thead><tr><th>סעיף</th><th>תרגיל</th><th>תשובה</th><th>מיומנות</th><th>ציון (0–4)</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+}
+
+function classAgg(t){
+  const studs=sortedStudents();const stats=studs.map(s=>({s,st:studentStats(s,t)}));
+  const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const dom={};DKEYS.forEach(k=>{const v=stats.map(x=>x.st.dom[k]).filter(v=>v!=null);dom[k]=mean(v);dom[k+"_d"]={hi:v.filter(p=>p>=75).length,mid:v.filter(p=>p>=50&&p<75).length,lo:v.filter(p=>p<50).length,n:v.length}});
+  const sk={};t.skills.forEach(k=>{const v=stats.map(x=>x.st.sk[k]).filter(v=>v!=null);sk[k]={p:mean(v),hi:v.filter(p=>p>=75).length,mid:v.filter(p=>p>=50&&p<75).length,lo:v.filter(p=>p<50).length,n:v.length}});
+  const tot=stats.map(x=>x.st.total).filter(v=>v!=null);
+  return {stats,dom,sk,avg:mean(tot),graded:tot.length};
+}
+
+function sumCell(n,tot,cls){const p=tot?n/tot*100:null;return `<td class="sc ${cls}"><b>${n}</b> <span>מתוך ${tot}</span><small>${p==null?"—":Math.round(p)+"%"}</small></td>`}
+function summaryTable(t,A){
+  const row=(lab,o,avg,isD,color)=>`<tr class="${isD?"sdh":""}"><th class="n" ${color?`style="color:${color}"`:""}>${lab}</th>${sumCell(o.hi,o.n,"hi")}${sumCell(o.mid,o.n,"mid")}${sumCell(o.lo,o.n,"lo")}<td class="sa ${lvl(avg)}">${pctTxt(avg)}</td>
+    <td class="sbar"><div class="track sm"><span style="width:${o.n?o.hi/o.n*100:0}%;background:var(--hi)"></span><span style="width:${o.n?o.mid/o.n*100:0}%;background:var(--mid)"></span><span style="width:${o.n?o.lo/o.n*100:0}%;background:var(--lo)"></span></div></td></tr>`;
+  const tot=A.stats.map(x=>x.st.total).filter(v=>v!=null);const tO={hi:tot.filter(p=>p>=75).length,mid:tot.filter(p=>p>=50&&p<75).length,lo:tot.filter(p=>p<50).length,n:tot.length};
+  return `<section class="panel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">סיכום כיתתי: כמה תלמידים הצליחו בכל מיומנות</h2>${exportMenu()}</div>
+   <div class="xs"><table class="sumt"><thead><tr><th class="n">מיומנות</th><th class="hi">שולטים<br><small>75% ומעלה</small></th><th class="mid">שליטה חלקית<br><small>50%–74%</small></th><th class="lo">לא שולטים<br><small>מתחת ל־50%</small></th><th>ממוצע<br>כיתתי</th><th class="sbar">התפלגות</th></tr></thead>
+   <tbody>${row("ציון סופי",tO,A.avg,true)}${DKEYS.map(d=>{const ks=t.skills.filter(k=>SKILLS[k][0]===d);if(!ks.length)return "";return row(DOMAINS[d].name,A.dom[d+"_d"],A.dom[d],true,DOMAINS[d].color)+ks.map(k=>row(esc(SKILLS[k][1]),A.sk[k],A.sk[k].p,false)).join("")}).join("")}</tbody></table></div>
+   <p class="muted" style="font-size:12.5px;margin:8px 0 0">בכל משבצת: מספר התלמידים, מתוך כמה תלמידים נבדקו, ואחוז מהכיתה.</p></section>`;
+}
+function vMap(){
+  const c=cls();if(!c)return "";const t=testOf(c);
+  if(!S.studentsLoaded)return `<div class="empty">טוען…</div>`;
+  const A=classAgg(t);
+  if(!A.graded)return `<div class="empty"><b>אין עדיין ציונים במפה.</b><span>הזינו ציונים בלשונית "הזנת ציונים", והמפה תתעדכן מיד.</span><button class="btn primary" data-tab-go="grade">להזנת ציונים</button></div>`;
+  const rankedSk=t.skills.filter(k=>A.sk[k].p!=null).sort((a,b)=>A.sk[a].p-A.sk[b].p);
+  const weakest=rankedSk.slice(0,3),strongest=rankedSk.slice(-3).reverse();
+  const needHelp=A.stats.filter(x=>t.skills.some(k=>x.st.sk[k]!=null&&x.st.sk[k]<50)).length;
+  const tiles=`<div class="tiles">
+    <div class="tile"><div class="k">ציון סופי ממוצע</div><div class="v pc ${lvl(A.avg)}">${pctTxt(A.avg)}</div><div class="s">${A.graded} מתוך ${A.stats.length} תלמידים נבדקו</div></div>
+    <div class="tile"><div class="k">מיומנויות שהכיתה שולטת בהן</div><div class="v" style="color:var(--hi)">${rankedSk.filter(k=>A.sk[k].p>=75).length}<small class="muted" style="font-size:15px"> / ${rankedSk.length}</small></div><div class="s">${strongest.slice(0,2).map(k=>esc(SKILLS[k][1])).join(" · ")}</div></div>
+    <div class="tile"><div class="k">המיומנות החלשה ביותר</div><div class="v" style="font-size:18px;color:var(--lo)">${esc(SKILLS[weakest[0]][1])}</div><div class="s">${pctTxt(A.sk[weakest[0]].p)} · ${A.sk[weakest[0]].lo} תלמידים לא שולטים</div></div>
+    <div class="tile"><div class="k">תלמידים שצריכים חיזוק</div><div class="v" style="color:var(--lo)">${needHelp}</div><div class="s">לפחות מיומנות אחת מתחת ל־50%</div></div>
+  </div>`;
+  // skills × students matrix
+  const studs=A.stats;
+  const matrix=`<section class="panel">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">מפה מפורטת: כל תלמיד בכל מיומנות</h2>
+      <div class="legend"><span><i class="sw" style="background:var(--hi)"></i>שולט (75%+)</span><span><i class="sw" style="background:var(--mid)"></i>חלקי (50–74%)</span><span><i class="sw" style="background:var(--lo)"></i>לא שולט (מתחת ל־50%)</span></div></div>
+    <div class="xs"><table class="hm skm"><thead><tr><th class="rn">מיומנות</th>${studs.map(({s,st})=>`<th class="vn"><button class="lnk" data-act="openStudent" data-id="${esc(s.id)}" title="${esc(s.name)}">${esc(s.name)}</button></th>`).join("")}<th class="vn">ממוצע כיתתי</th><th class="vn">שולטים</th></tr></thead>
+    <tbody><tr class="dh fin"><th class="rn">ציון סופי</th>${studs.map(({s,st})=>`<td class="${lvl(st.total)}">${st.total==null?"·":Math.round(st.total)}</td>`).join("")}<td class="${lvl(A.avg)} avgc">${pctTxt(A.avg)}</td><td></td></tr>${DKEYS.map(d=>{const ks=t.skills.filter(k=>SKILLS[k][0]===d);if(!ks.length)return "";
+      return `<tr class="dh"><th class="rn" style="color:${DOMAINS[d].color}">${DOMAINS[d].name}</th>${studs.map(({s,st})=>`<td class="${lvl(st.dom[d])}" title="${esc(s.name)} · ${DOMAINS[d].name}: ${pctTxt(st.dom[d])}">${st.dom[d]==null?"·":Math.round(st.dom[d])}</td>`).join("")}<td class="${lvl(A.dom[d])} avgc">${pctTxt(A.dom[d])}</td><td class="cntc">${A.dom[d+"_d"].hi}/${A.dom[d+"_d"].n}</td></tr>`+
+      ks.map(k=>`<tr><th class="rn">${esc(SKILLS[k][1])}</th>${studs.map(({s,st})=>{const v=st.sk[k];return `<td class="${lvl(v)}" title="${esc(s.name)} · ${esc(SKILLS[k][1])}: ${pctTxt(v)}">${v==null?"·":Math.round(v)}</td>`}).join("")}<td class="${lvl(A.sk[k].p)} avgc">${pctTxt(A.sk[k].p)}</td><td class="cntc">${A.sk[k].hi}/${A.sk[k].n}</td></tr>`).join("")}).join("")}</tbody></table></div>
+    <p class="muted" style="font-size:12.5px;margin:10px 0 0">השורה המודגשת של כל תחום מציגה את אחוז השליטה בתחום כולו, והשורות מתחתיה מפרקות אותו למיומנויות. המספר בכל משבצת הוא אחוז השליטה של התלמיד. נקודה מסמנת שהמיומנות עוד לא נבדקה. לחיצה על שם פותחת את דוח התלמיד.</p>
+  </section>`;
+  const ladder=`<section class="panel"><h2>מיומנויות לפי סדר: מהחלשה לחזקה</h2><div class="sublist">
+    ${rankedSk.map(k=>{const o=A.sk[k];const n=o.n||1;return `<div class="skrow"><span><i class="dd" style="background:${DOMAINS[SKILLS[k][0]].color}"></i>${esc(SKILLS[k][1])}</span>
+      <div class="track sm" title="שולטים ${o.hi} · חלקי ${o.mid} · לא שולטים ${o.lo}"><span style="width:${o.hi/n*100}%;background:var(--hi)"></span><span style="width:${o.mid/n*100}%;background:var(--mid)"></span><span style="width:${o.lo/n*100}%;background:var(--lo)"></span></div>
+      <b class="pc ${lvl(o.p)}">${pctTxt(o.p)}</b></div>`}).join("")}</div></section>`;
+  const groups=`<section class="panel"><h2>קבוצות לימוד לפי מיומנות</h2>
+    <p class="muted" style="margin:0 0 12px;font-size:13.5px">לכל מיומנות שיש בה תלמידים שלא שולטים: מי צריך חיזוק, ומה ללמד.</p>
+    <div class="groups">${rankedSk.filter(k=>A.sk[k].lo>0).map(k=>{const lo=studs.filter(x=>x.st.sk[k]!=null&&x.st.sk[k]<50);const mid=studs.filter(x=>x.st.sk[k]!=null&&x.st.sk[k]>=50&&x.st.sk[k]<75);
+      return `<div class="grp" style="--dc:${DOMAINS[SKILLS[k][0]].color}"><h3>${esc(SKILLS[k][1])}</h3><div class="muted" style="font-size:13px">${esc(SKILLS[k][2])}</div>
+      <div style="margin-top:8px;font-weight:700;color:var(--lo);font-size:13.5px">לא שולטים (${lo.length})</div><div style="font-size:14px">${lo.map(x=>esc(x.s.name)).join(", ")}</div>
+      ${mid.length?`<div style="margin-top:6px;font-weight:700;color:var(--mid);font-size:13.5px">שליטה חלקית (${mid.length})</div><div style="font-size:14px">${mid.map(x=>esc(x.s.name)).join(", ")}</div>`:""}</div>`}).join("")||`<div class="muted">אין מיומנויות שבהן תלמידים מתחת ל־50%.</div>`}</div>
+  </section>`;
+  const bars=`<section class="panel"><h2>סיכום לפי תחום</h2><div class="dbars">${DKEYS.map(k=>{const d=A.dom[k+"_d"];const n=d.n||1;return `<div class="dbar"><div class="nm"><i style="background:${DOMAINS[k].color}"></i>${DOMAINS[k].name}</div>
+    <div class="track"><span style="width:${d.hi/n*100}%;background:var(--hi)"></span><span style="width:${d.mid/n*100}%;background:var(--mid)"></span><span style="width:${d.lo/n*100}%;background:var(--lo)"></span></div><div class="pct pc ${lvl(A.dom[k])}">${pctTxt(A.dom[k])}</div></div>`}).join("")}</div></section>`;
+  return `<div class="stack">${tiles}${summaryTable(t,A)}${matrix}${groups}<p class="muted" style="font-size:12.5px;margin:0">אחוז השליטה הוא סכום הציונים בסעיפים של המיומנות חלקי הציון המרבי (4 לכל סעיף). המבדק אינו מתוקנן.</p></div>`;
+}
+
+function vStudent(){
+  const c=cls();if(!c)return "";const t=testOf(c);const studs=sortedStudents();
+  if(!S.studentsLoaded)return `<div class="empty">טוען…</div>`;
+  if(!studs.length)return `<div class="empty"><b>אין תלמידים בכיתה.</b><button class="btn primary" data-tab-go="grade">להוספת תלמידים</button></div>`;
+  if(!S.sel||!studs.find(s=>s.id===S.sel))S.sel=studs[0].id;
+  const s=studs.find(x=>x.id===S.sel);const st=studentStats(s,t);const sc=s.scores||{};
+  const sel=`<label class="f" style="max-width:320px">בחירת תלמיד/ה<select id="selStudent">${studs.map(x=>`<option value="${esc(x.id)}" ${x.id===S.sel?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`;
+  if(!st.filled)return `<div class="stack">${sel}<div class="empty"><b>עדיין לא הוזנו ציונים ל${esc(s.name)}.</b><button class="btn primary" data-tab-go="grade">להזנת ציונים</button></div></div>`;
+  const by=l=>t.skills.filter(k=>lvl(st.sk[k])===l);
+  const mastered=by("hi"),partial=by("mid"),notm=by("lo");
+  const skillBlock=DKEYS.map(d=>{const ks=t.skills.filter(k=>SKILLS[k][0]===d);if(!ks.length)return "";
+    return `<div class="skd"><h3 style="color:${DOMAINS[d].color}">${DOMAINS[d].name} <span class="muted" style="font-size:13px;font-weight:600">· ${pctTxt(st.dom[d])}</span></h3>
+     ${ks.map(k=>{const its=t.items.filter(i=>i.sk===k);return `<div class="skline"><div class="skname"><b>${esc(SKILLS[k][1])}</b>${statusChip(st.sk[k])}</div>
+       <div class="itchips">${its.map(i=>{const v=sc[i.id]??"";return `<span class="itc" title="${esc(i.expr+" = "+i.ans)}"><i class="sw ${v!==""?"v"+v:""}">${v||"–"}</i><span>${esc(i.lab)}: <bdi>${esc(i.expr)}</bdi></span></span>`}).join("")}</div></div>`}).join("")}</div>`}).join("");
+  const list=a=>a.map(k=>esc(SKILLS[k][1])).join(" · ");
+  return `<div class="stack">
+    <div class="row" style="justify-content:space-between;align-items:flex-end">${sel}<div class="row"><span class="muted" style="font-size:13px">${esc(c.name)} · ${esc(clsLabel(c))}</span>${exportMenu(`<button data-act="repOne" data-id="${esc(s.id)}"><b>דוח לתלמיד/ה הזה/ו</b><small>${esc(s.name)} (HTML להדפסה)</small></button>`)}</div></div>
+    <div class="tiles">
+      <div class="tile"><div class="k">ציון סופי</div><div class="v pc ${lvl(st.total)}">${st.total==null?"—":Math.round(st.total)}</div><div class="s">${gradeWord(st.total)} · ${st.n} סעיפים נבדקו</div></div>
+      <div class="tile"><div class="k">שולט/ת</div><div class="v" style="color:var(--hi)">${mastered.length}</div><div class="s">מיומנויות מתוך ${mastered.length+partial.length+notm.length}</div></div>
+      <div class="tile"><div class="k">שליטה חלקית</div><div class="v" style="color:var(--mid)">${partial.length}</div><div class="s">מיומנויות</div></div>
+      <div class="tile"><div class="k">לא שולט/ת</div><div class="v" style="color:var(--lo)">${notm.length}</div><div class="s">מיומנויות לחיזוק</div></div>
+      <div class="tile"><div class="k">ציון 4 (הצלחה מלאה)</div><div class="v" style="color:var(--s4)">${st.cnt["4"]}</div><div class="s">מתוך ${st.n} סעיפים שנבדקו</div></div>
+    </div>
+    <section class="panel"><h2>תמונת מצב</h2><div class="stack" style="gap:8px;font-size:14.5px">
+      ${mastered.length?`<div><span class="st hi">שולט/ת</span> ${list(mastered)}</div>`:""}
+      ${partial.length?`<div><span class="st mid">שליטה חלקית</span> ${list(partial)}</div>`:""}
+      ${notm.length?`<div><span class="st lo">לא שולט/ת</span> ${list(notm)}</div>`:""}
+    </div></section>
+    <section class="panel"><h2>מיומנויות וסעיפים</h2><div class="stack" style="gap:14px">${skillBlock}</div></section>
+    ${notm.length||partial.length?`<section class="panel"><h2>מה לתרגל</h2><ul style="margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px">
+      ${[...notm,...partial].map(k=>`<li><b>${esc(SKILLS[k][1])}</b> (${pctTxt(st.sk[k])}): ${esc(SKILLS[k][2])}</li>`).join("")}</ul>
+    </section>`:""}
+    ${S.readonly?"":`<section class="panel"><h2>הערות המורה</h2><textarea id="note" data-id="${esc(s.id)}" placeholder="תצפיות, אסטרטגיות שנצפו, דרך שבה התלמיד/ה ענה/תה…">${esc(s.note||"")}</textarea><div class="muted" style="font-size:12.5px;margin-top:4px">נשמר אוטומטית.</div></section>`}
+  </div>`;
+}
+
+function vKey(){
+  const g=S.keyGrade||(cls()?testKey(cls()):"g3");const t=TESTS[g];
+  return `<div class="stack">
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:20px">מפתח תשובות ומיפוי מיומנויות</h2>
+      <div class="seg" role="group">${GRADE_ORDER.map(x=>`<button data-keyg="${x}" aria-pressed="${x===g}">${TESTS[x].label}</button>`).join("")}</div></div>
+    <section class="panel">
+      ${legend()}
+      <p class="muted" style="margin:10px 0 12px;font-size:13.5px">מקור: ${esc(t.src)}. ${g==="g6"?`<b>למבדק הזה לא צורף דף מפתח, ולכן התשובות חושבו מתוך המבדק עצמו. כדאי לעבור עליהן.</b> `:""}כל סעיף מקבל ציון משלו, מ־0 (לא הצליח) עד 4 (הצלחה מלאה).</p>
+      <div class="xs"><table class="keytable"><thead><tr><th>סעיף</th><th>שאלה</th><th>תרגיל</th><th>תשובה</th><th>מיומנות</th></tr></thead>
+      <tbody>${t.items.map(i=>`<tr class="${i.i===0?"qfirst":""}"><td><b>${esc(i.lab)}</b></td><td>${i.i===0?esc(i.q.t):""}</td><td><bdi>${esc(i.expr)}</bdi></td><td class="ans">${esc(i.ans)}</td><td><span class="dpill" style="background:${DOMAINS[i.d].color}">${esc(SKILLS[i.sk][1])}</span></td></tr>`).join("")}</tbody></table></div>
+    </section>
+    <section class="panel"><h2>המיומנויות שהמבדק בודק</h2><div class="groups">${DKEYS.map(d=>{const ks=t.skills.filter(k=>SKILLS[k][0]===d);return ks.length?`<div class="grp" style="--dc:${DOMAINS[d].color}"><h3>${DOMAINS[d].name}</h3><ul>${ks.map(k=>`<li><b>${esc(SKILLS[k][1])}</b> · סעיפים ${t.items.filter(i=>i.sk===k).map(i=>esc(i.lab)).join(", ")}</li>`).join("")}</ul></div>`:""}).join("")}</div></section>
+  </div>`;
+}
+
+/* ---------------- grading popover & keyboard ---------------- */
+let popFor=null;
+function openPop(btn){
+  const c=cls();if(!c||S.readonly)return;const t=testOf(c);const it=t.items.find(z=>z.id===btn.dataset.i);
+  const s=S.students.find(z=>z.id===btn.dataset.s);if(!s||!it)return;const cur=(s.scores||{})[it.id]??"";
+  const p=$("#pop");popFor=btn;const multi=it.q.items.length>1;
+  p.innerHTML=`<div class="qt">${esc(s.name)} · סעיף ${esc(it.lab)}</div>
+   <div class="ans"><bdi>${esc(it.expr)}</bdi> · תשובה: <b>${esc(it.ans)}</b><br><span class="dpill" style="background:${DOMAINS[it.d].color}">${esc(SKILLS[it.sk][1])}</span></div>
+   <div class="opts">${SCALE.map(o=>`<button data-val="${o.v}" class="${o.v===cur?"on":""}"><b class="${o.v?"sw v"+o.v:""}" style="${o.v?"":"font-size:13px"}">${o.v||"⌫"}</b><small>${o.lab}</small></button>`).join("")}</div>
+   ${multi?`<label class="allq"><input type="checkbox" id="applyAll" ${S.applyAll?"checked":""}> להחיל על כל סעיפי שאלה ${it.q.n} (${it.q.items.length})</label>`:""}`;
+  p.hidden=false;
+  const r=btn.getBoundingClientRect();const pw=p.offsetWidth,ph=p.offsetHeight;
+  let left=Math.min(Math.max(8,r.left+r.width/2-pw/2),innerWidth-pw-8);let top=r.bottom+6;if(top+ph>innerHeight-8)top=Math.max(8,r.top-ph-6);
+  p.style.left=left+"px";p.style.top=top+"px";
+  const first=p.querySelector(".on")||p.querySelector("button");first&&first.focus();
+}
+function closePop(refocus){const p=$("#pop");if(p.hidden)return;p.hidden=true;if(refocus&&popFor)popFor.focus();popFor=null}
+function setScore(sid,ids,val){
+  const s=S.students.find(z=>z.id===sid);if(!s||S.readonly)return;
+  const scores={...(s.scores||{})};for(const id of ids){if(val==="")delete scores[id];else scores[id]=val}
+  const ns={...s,scores,updatedAt:Date.now()};S.students=S.students.map(z=>z.id===sid?ns:z);queueSave(ns);render();
+}
+function moveFocus(btn,dq,ds,jumpTo){
+  const t=testOf(cls());const order=DKEYS.flatMap(k=>t.items.filter(x=>x.d===k).map(x=>x.id));
+  const studs=sortedStudents();let qi=order.indexOf(jumpTo||btn.dataset.i),si=studs.findIndex(s=>s.id===btn.dataset.s);
+  qi+=dq;si+=ds;if(qi>=order.length){qi=0;si++}if(qi<0){qi=order.length-1;si--}
+  if(si<0||si>=studs.length)return;
+  const el=document.querySelector(`[data-fk="${CSS.escape(studs[si].id+":"+order[qi])}"]`);if(el){el.focus();el.scrollIntoView({block:"nearest",inline:"nearest"})}
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click",async e=>{
+  const tab=e.target.closest("#tabs button");if(tab&&!tab.disabled){S.tab=tab.dataset.tab;saveUI();closePop();render();return}
+  const go=e.target.closest("[data-tab-go]");if(go){S.tab=go.dataset.tabGo;saveUI();render();return}
+  if(e.target.id==="applyAll"){S.applyAll=e.target.checked;return}
+  const opt=e.target.closest("#pop [data-val]");
+  if(opt&&popFor){const b=popFor;const t=testOf(cls());const it=t.items.find(z=>z.id===b.dataset.i);const ids=S.applyAll&&it.q.items.length>1?it.q.ids:[it.id];
+    const fk=b.dataset.fk;setScore(b.dataset.s,ids,opt.dataset.val);closePop();const nb=document.querySelector(`[data-fk="${CSS.escape(fk)}"]`);
+    if(nb){nb.focus();if(opt.dataset.val!=="")moveFocus(nb,1,0,ids[ids.length-1])}return}
+  const cell=e.target.closest(".cell");if(cell){if(popFor===cell&&!$("#pop").hidden)closePop();else openPop(cell);return}
+  if(!e.target.closest("#pop"))closePop();
+  if(!e.target.closest("details.exp"))document.querySelectorAll("details.exp[open]").forEach(d=>d.open=false);
+  const gm=e.target.closest("[data-gmode]");if(gm){S.gmode=gm.dataset.gmode;render();return}
+  const sb=e.target.closest(".sb");if(sb&&!sb.disabled){setScore(sb.dataset.s,[sb.dataset.i],sb.dataset.val);return}
+  const kg=e.target.closest("[data-keyg]");if(kg){S.keyGrade=kg.dataset.keyg;render();return}
+  const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act,id=a.dataset.id;
+  if(act==="open"){openClass(id);return}
+  if(act==="oneNav"){const st=sortedStudents();const i=st.findIndex(x=>x.id===S.oneSel)+(+a.dataset.d);if(st[i]){S.oneSel=st[i].id;render()}return}
+  if(act==="openStudent"){S.sel=id;S.tab="student";saveUI();render();window.scrollTo(0,0);return}
+  if(act==="askdel"){const w=document.querySelector(`[data-confirm-wrap="${CSS.escape(id)}"]`);w.innerHTML=`<span class="confirm">למחוק את הכיתה וכל הציונים? <button class="btn sm danger" data-act="del" data-id="${esc(id)}">כן, למחוק</button><button class="btn sm ghost" data-act="cancel">ביטול</button></span>`;return}
+  if(act==="cancel"){render();return}
+  if(act==="del"){try{let studs=id===S.cid?S.students:[];if(S.backend.kind==="db"&&id!==S.cid){studs=await new Promise(res=>{let u;u=S.backend.subscribeStudents(id,l=>{res(l);setTimeout(()=>u&&u())},()=>res([]))})}
+    await S.backend.deleteClass(id,studs);if(id===S.cid)openClass(null,true);toast("הכיתה נמחקה")}catch(err){handleErr(err)}return}
+  if(act==="askdelS"){const w=document.querySelector(`[data-confirm-wrap="s-${CSS.escape(id)}"]`);const s=S.students.find(z=>z.id===id);w.innerHTML=`<span class="confirm">להסיר את ${esc(s?.name)}? <button class="btn sm danger" data-act="delS" data-id="${esc(id)}">הסרה</button><button class="btn sm ghost" data-act="cancel">ביטול</button></span>`;return}
+  if(act==="askRenC"){const c=S.classes.find(z=>z.id===id);const w=document.querySelector(`[data-ren-wrap="${CSS.escape(id)}"]`);w.innerHTML=`<div class="row" style="margin-top:6px"><input type="text" id="rc-${esc(id)}" value="${esc(c?.name)}" style="flex:1"><button class="btn sm primary" data-act="renC" data-id="${esc(id)}">שמירה</button><button class="btn sm ghost" data-act="cancel">ביטול</button></div>`;w.querySelector("input").focus();return}
+  if(act==="renC"){const c=S.classes.find(z=>z.id===id);const v=document.getElementById("rc-"+id).value.trim().slice(0,80);if(!c||!v)return;const {id:_,...meta}=c;try{await S.backend.saveClass({id,...meta,name:v});toast("שם הכיתה עודכן")}catch(err){handleErr(err)}return}
+  if(act==="renS"){const s=S.students.find(z=>z.id===id);const v=document.getElementById("nm-"+id).value.trim().slice(0,120);if(!s)return;if(!v){toast("השם לא יכול להיות ריק");return}if(v===s.name){toast("השם לא השתנה");return}
+    const ns={...s,name:v,updatedAt:Date.now()};S.students=S.students.map(z=>z.id===id?ns:z);queueSave(ns);render();toast("השם עודכן");return}
+  if(act==="askClrS"){const w=document.querySelector(`[data-confirm-wrap="s-${CSS.escape(id)}"]`);w.innerHTML=`<span class="confirm">למחוק את כל הציונים? <button class="btn sm danger" data-act="clrS" data-id="${esc(id)}">כן, לנקות</button><button class="btn sm ghost" data-act="cancel">ביטול</button></span>`;return}
+  if(act==="clrS"){const s=S.students.find(z=>z.id===id);if(!s)return;const ns={...s,scores:{},updatedAt:Date.now()};S.students=S.students.map(z=>z.id===id?ns:z);queueSave(ns);render();toast("הציונים נוקו");return}
+  if(act==="delS"){try{await S.backend.deleteStudent(S.cid,id);toast("התלמיד/ה הוסר/ה")}catch(err){handleErr(err)}return}
+  if(act==="demo"){await makeDemo();return}
+  const det=a.closest("details.exp");if(det)det.open=false;
+  if(act==="csv"){await exportCsv();return}
+  if(act==="xlsx"){await exportXlsx();return}
+  if(act==="repClass"){await exportClassReport();return}
+  if(act==="repAll"){await exportStudentReports();return}
+  if(act==="repOne"){await exportStudentReports(id);return}
+  if(act==="backup"){await exportBackup();return}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("nm-")){e.preventDefault();document.querySelector(`[data-act="renS"][data-id="${CSS.escape(e.target.id.slice(3))}"]`)?.click();return}
+  if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("rc-")){e.preventDefault();document.querySelector(`[data-act="renC"][data-id="${CSS.escape(e.target.id.slice(3))}"]`)?.click();return}
+  if(e.key==="Escape"&&!$("#pop").hidden){closePop(true);return}
+  const b=document.activeElement;if(!b||!b.classList||!b.classList.contains("cell"))return;
+  const k=e.key.toLowerCase();const map={"4":"4","3":"3","2":"2","1":"1","0":"0","delete":"","backspace":""};
+  if(k in map){e.preventDefault();closePop();const fk=b.dataset.fk;setScore(b.dataset.s,[b.dataset.i],map[k]);const nb=document.querySelector(`[data-fk="${CSS.escape(fk)}"]`);if(nb){nb.focus();if(map[k]!=="")moveFocus(nb,1,0)}return}
+  if(e.key==="ArrowLeft"){e.preventDefault();moveFocus(b,1,0)}else if(e.key==="ArrowRight"){e.preventDefault();moveFocus(b,-1,0)}
+  else if(e.key==="ArrowDown"){e.preventDefault();moveFocus(b,0,1)}else if(e.key==="ArrowUp"){e.preventDefault();moveFocus(b,0,-1)}
+});
+document.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(e.target.id==="lockForm"){unlock();return}
+  if(e.target.id==="newClass"){
+    const par=$("#ncName").value.trim().slice(0,60);const clsGrade=$("#ncCls").value;const test=$("#ncTest").value;const name="כיתה "+clsGrade+"׳"+(par?" "+par:"");
+    const names=$("#ncStudents").value.split(/\r?\n/).map(s=>s.split("\t")[0].trim()).filter(Boolean);const id=uid();
+    try{await S.backend.saveClass({id,name,clsGrade,test,createdAt:Date.now()});openClass(id);for(const n of names)await S.backend.saveStudent(id,{id:uid(),name:n,scores:{},createdAt:Date.now()});toast("הכיתה נוצרה")}catch(err){handleErr(err)}
+  }
+  if(e.target.id==="addStudents"){
+    const names=$("#asNames").value.split(/\r?\n/).map(s=>s.split("\t")[0].trim()).filter(Boolean);if(!names.length)return;
+    try{for(const n of names)await S.backend.saveStudent(S.cid,{id:uid(),name:n,scores:{},createdAt:Date.now()});toast(`נוספו ${names.length} תלמידים`)}catch(err){handleErr(err)}
+  }
+});
+document.addEventListener("change",e=>{if(e.target.id==="oneStudent"){S.oneSel=e.target.value;render()}if(e.target.id==="restoreFile"&&e.target.files[0]){restoreBackup(e.target.files[0]);e.target.value=""}if(e.target.id==="selStudent"){S.sel=e.target.value;render()}if(e.target.id==="ncCls"){$("#ncTest").value=CLS_TO_TEST[e.target.value]}});
+let noteT;
+document.addEventListener("input",e=>{
+  if(e.target.id!=="note")return;const sid=e.target.dataset.id;const val=e.target.value;clearTimeout(noteT);
+  noteT=setTimeout(()=>{const s=S.students.find(z=>z.id===sid);if(!s||s.note===val)return;const ns={...s,note:val,updatedAt:Date.now()};S.students=S.students.map(z=>z.id===sid?ns:z);queueSave(ns)},700);
+});
+window.addEventListener("resize",()=>closePop());
+function showInfo(e){const el=e.target.closest&&e.target.closest("[data-i]");const bar=document.getElementById("infobar");if(!el||!bar||!el.closest(".gt"))return;bar.innerHTML=infoFor(el.dataset.i);
+  document.querySelectorAll(".gt .hl").forEach(x=>x.classList.remove("hl"));document.querySelectorAll(`.gt th.ih[data-i="${CSS.escape(el.dataset.i)}"]`).forEach(x=>x.classList.add("hl"))}
+document.addEventListener("mouseover",showInfo);document.addEventListener("focusin",showInfo);
+document.addEventListener("scroll",()=>closePop(),true);
+
+/* ---------------- demo + export ---------------- */
+async function makeDemo(){
+  const id=uid();const test="g4";const t=TESTS[test];
+  const people=[["אנה פטרובה (דוגמה)",.85,{divlong:-.5,fradd:-.3},.3],["דניאל כהן (דוגמה)",.9,{paren:-.4},0],["מיכאל איבנוב (דוגמה)",.55,{order:-.4,paren:-.4,frcmp:-.3},.4],["נועה לוי (דוגמה)",.75,{area:-.4,perim:-.5,divlong:-.4},0],["סופיה קוזלוב (דוגמה)",.5,{sub:-.3,divlong:-.3},.4],["יוסף אבבה (דוגמה)",.68,{wpm:-.4,graphops:-.3},0],["אלכסנדר מורוז (דוגמה)",.8,{pow:-.5},.1],["תמר שושן (דוגמה)",.38,{shapes:.3,time:.3},.05]];
+  let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  try{
+    await S.backend.saveClass({id,name:"כיתת דוגמה ה׳",clsGrade:"ה",test,demo:true,createdAt:Date.now()});openClass(id);
+    for(const [name,ab,off,lang] of people){const scores={};
+      t.items.forEach(it=>{const p=ab+(off[it.sk]||0)+(rnd()-.5)*.35;let v=p>.8?"4":p>.64?"3":p>.48?"2":p>.32?"1":"0";scores[it.id]=v});
+      await S.backend.saveStudent(id,{id:uid(),name,scores,createdAt:Date.now()});}
+    toast("כיתת הדוגמה נוצרה");
+  }catch(err){handleErr(err)}
+}
+/* ---------------- export ---------------- */
+const exportMenu=(extra="")=>`<details class="exp"><summary class="btn sm">ייצוא ▾</summary><div class="expmenu">
+  <button data-act="xlsx"><b>Excel</b><small>ציונים, מיומנויות, תחומים ומפתח, בגיליונות נפרדים</small></button>
+  <button data-act="csv"><b>CSV</b><small>טבלה אחת לפתיחה בכל תוכנה</small></button>
+  <button data-act="repClass"><b>דוח כיתה להדפסה</b><small>מפת מיומנויות וקבוצות לימוד (HTML)</small></button>
+  <button data-act="repAll"><b>דוחות לכל התלמידים</b><small>עמוד לכל תלמיד, מוכן להדפסה (HTML)</small></button>
+  ${extra}
+  <button data-act="backup"><b>גיבוי נתוני הכיתה</b><small>קובץ JSON שאפשר לשחזר ממנו</small></button>
+</div></details>`;
+async function saveFile(name,data){
+  name=name.replace(/[\\/:*?"<>|]/g,"-");
+  let dl=null;try{dl=await window.claude?.use?.("downloads")}catch(e){}
+  if(dl){try{await dl.save({filename:name,data});toast("הקובץ נשמר")}catch(err){if(err&&err.code==="declined")return;toast(err&&err.code==="host_unavailable"?"שמירת קבצים לא זמינה כאן. פתחו את הכלי בדפדפן במחשב.":"לא ניתן לשמור את הקובץ")}return}
+  try{const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("הקובץ ירד")}catch(e){toast("ייצוא אינו זמין בתצוגה זו")}
+}
+const r0=v=>v==null?"":Math.round(v);
+function tables(){
+  const c=cls();const t=testOf(c);const studs=sortedStudents();const stats=studs.map(s=>({s,st:studentStats(s,t)}));
+  const items=[["תלמיד/ה","ציון סופי",...t.items.map(i=>`${i.lab} · ${SKILLS[i.sk][1]}`),"הערות"],...stats.map(({s,st})=>[s.name,r0(st.total),...t.items.map(i=>(s.scores||{})[i.id]??""),s.note||""])];
+  const skills=[["תלמיד/ה",...t.skills.map(k=>SKILLS[k][1])],...stats.map(({s,st})=>[s.name,...t.skills.map(k=>r0(st.sk[k]))])];
+  const status=[["תלמיד/ה","שולט/ת","שליטה חלקית","לא שולט/ת"],...stats.map(({s,st})=>{const g=l=>t.skills.filter(k=>lvl(st.sk[k])===l).map(k=>SKILLS[k][1]).join(", ");return [s.name,g("hi"),g("mid"),g("lo")]})];
+  const doms=[["תלמיד/ה",...DKEYS.map(k=>DOMAINS[k].name),"ציון סופי","הערכה"],...stats.map(({s,st})=>[s.name,...DKEYS.map(k=>r0(st.dom[k])),r0(st.total),gradeWord(st.total)])];
+  const A=classAgg(t);const pc=(n,tot)=>tot?Math.round(n/tot*100):"";
+  const summary=[["תחום / מיומנות","שולטים (מס׳)","שולטים %","חלקית (מס׳)","חלקית %","לא שולטים (מס׳)","לא שולטים %","נבדקו","ממוצע כיתתי %"],
+    ...DKEYS.flatMap(d=>{const ks=t.skills.filter(k=>SKILLS[k][0]===d);const f=(lab,o,avg)=>[lab,o.hi,pc(o.hi,o.n),o.mid,pc(o.mid,o.n),o.lo,pc(o.lo,o.n),o.n,r0(avg)];
+      return ks.length?[f("◆ "+DOMAINS[d].name,A.dom[d+"_d"],A.dom[d]),...ks.map(k=>f(SKILLS[k][1],A.sk[k],A.sk[k].p))]:[]})];
+  const key=[["סעיף","שאלה","תרגיל","תשובה","מיומנות","תחום"],...t.items.map(i=>[i.lab,i.q.t,i.expr,i.ans,SKILLS[i.sk][1],DOMAINS[i.d].name])];
+  return {c,t,items,skills,status,doms,key,summary};
+}
+function loadXLSX(){return window.XLSX?Promise.resolve(window.XLSX):new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=()=>res(window.XLSX);s.onerror=()=>rej(new Error("load"));document.head.appendChild(s)})}
+async function exportXlsx(){
+  const T=tables();toast("מכין קובץ Excel…");
+  let X;try{X=await loadXLSX()}catch(e){toast("לא הצלחתי לטעון את רכיב ה־Excel. נסו CSV.");return}
+  const wb=X.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+  const add=(rows,name,w)=>{const ws=X.utils.aoa_to_sheet(rows);ws["!cols"]=rows[0].map((_,i)=>({wch:i===0?22:(w||14)}));X.utils.book_append_sheet(wb,ws,name)};
+  add(T.summary,"סיכום כיתתי",14);add(T.items,"ציונים לפי סעיף",10);add(T.skills,"שליטה במיומנויות %",14);add(T.status,"סטטוס מיומנויות",45);add(T.doms,"תחומים %",16);add(T.key,"מפתח",22);
+  const buf=X.write(wb,{bookType:"xlsx",type:"array"});
+  await saveFile(`מיפוי-${T.c.name}-${clsLabel(T.c)}.xlsx`,new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+}
+async function exportCsv(){
+  const T=tables();const head=[...T.items[0],...T.skills[0].slice(1).map(x=>x+" %"),...T.doms[0].slice(1).map(x=>x+" %")];
+  const rows=T.items.slice(1).map((r,i)=>[...r,...T.skills[i+1].slice(1),...T.doms[i+1].slice(1)]);
+  const csv="﻿"+[head,...rows].map(r=>r.map(v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\r\n");
+  await saveFile(`מיפוי-${T.c.name}-${clsLabel(T.c)}.csv`,csv);
+}
+const REP_CSS=`*{box-sizing:border-box}body{font-family:Assistant,Arial,sans-serif;direction:rtl;color:#14232b;margin:24px;font-size:13px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:20px 0 8px}
+.m{color:#566872}table{border-collapse:collapse;width:100%;margin-top:6px}th,td{border:1px solid #d5dee2;padding:4px 6px;text-align:center}th{background:#f5f8f9}td.n,th.n{text-align:right}
+.hi{background:#cdebd9;color:#1f6b42}.mid{background:#f7e5c2;color:#8a5a08}.lo{background:#f6d3d3;color:#a12f2f}.na{color:#8a979e}.dh th,.dh td{font-weight:800;border-top:2px solid #14232b}
+.st{display:inline-block;padding:1px 8px;border-radius:9px;font-weight:700}.page{page-break-after:always;break-after:page}.page:last-child{page-break-after:auto}
+.v4{color:#1f8a54}.v3{color:#3d8f8a}.v2{color:#b9770c}.v1{color:#c8641c}.v0{color:#cc3d3d}ul{margin:4px 0;padding-inline-start:18px}@media print{body{margin:10mm}}`;
+const repDoc=(title,body)=>`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${REP_CSS}</style></head><body>${body}<p class="m" style="margin-top:20px">הופק ממחוון מיפוי מתמטיקה · ${new Date().toLocaleDateString("he-IL")} · סולם: 4 הצלחה מלאה, 3 ברובו, 2 חלקית, 1 מועטה, 0 לא הצליח. אחוז השליטה = סכום הציונים חלקי הציון המרבי (4 לכל סעיף).</p></body></html>`;
+function studentSection(s,t){
+  const st=studentStats(s,t);const sc=s.scores||{};const g=l=>t.skills.filter(k=>lvl(st.sk[k])===l);
+  return `<section class="page"><h1>${esc(s.name)}</h1><div class="m">${esc(cls().name)} · ${esc(clsLabel(cls()))} · <b style="font-size:16px">ציון סופי: ${st.total==null?"—":Math.round(st.total)}</b> (${gradeWord(st.total)})</div>
+   <h2>תחומים</h2><table><tr>${DKEYS.map(k=>`<th>${DOMAINS[k].name}</th>`).join("")}<th>סה״כ</th></tr><tr>${DKEYS.map(k=>`<td class="${lvl(st.dom[k])}">${pctTxt(st.dom[k])}</td>`).join("")}<td class="${lvl(st.total)}">${pctTxt(st.total)}</td></tr></table>
+   <h2>מיומנויות</h2><table><tr><th class="n">מיומנות</th><th>מצב</th><th>%</th><th class="n">סעיפים (ציון)</th></tr>
+   ${t.skills.map(k=>`<tr><td class="n">${esc(SKILLS[k][1])}</td><td class="${lvl(st.sk[k])}">${STATUS[lvl(st.sk[k])]}</td><td>${pctTxt(st.sk[k])}</td><td class="n">${t.items.filter(i=>i.sk===k).map(i=>`${esc(i.lab)}: ${esc(i.expr)} → <b class="v${sc[i.id]??""}">${sc[i.id]??"–"}</b>`).join(" · ")}</td></tr>`).join("")}</table>
+   ${g("lo").length||g("mid").length?`<h2>מה לתרגל</h2><ul>${[...g("lo"),...g("mid")].map(k=>`<li><b>${esc(SKILLS[k][1])}</b> (${pctTxt(st.sk[k])}): ${esc(SKILLS[k][2])}</li>`).join("")}</ul>`:""}
+   ${s.note?`<h2>הערות המורה</h2><p>${esc(s.note)}</p>`:""}</section>`;
+}
+async function exportStudentReports(only){
+  const c=cls();const t=testOf(c);const studs=sortedStudents().filter(s=>!only||s.id===only);
+  const name=only?`דוח-${studs[0].name}`:`דוחות-תלמידים-${c.name}`;
+  await saveFile(name+".html",repDoc(name,studs.map(s=>studentSection(s,t)).join("")));
+}
+async function exportClassReport(){
+  const c=cls();const t=testOf(c);const A=classAgg(t);const studs=A.stats;
+  const cell=v=>`<td class="${lvl(v)}">${v==null?"·":Math.round(v)}</td>`;
+  const body=`<h1>דוח כיתה · ${esc(c.name)}</h1><div class="m">${esc(clsLabel(c))} · ממוצע כיתתי ${pctTxt(A.avg)} · ${A.graded} תלמידים נבדקו</div>
+   <h2>מפת הכיתה: תחומים ומיומנויות</h2><table><tr><th class="n">תחום / מיומנות</th>${studs.map(x=>`<th>${esc(x.s.name)}</th>`).join("")}<th>ממוצע</th><th>לא שולטים</th></tr>
+   <tr class="dh"><th class="n">ציון סופי</th>${studs.map(x=>cell(x.st.total)).join("")}${cell(A.avg)}<td></td></tr>
+   ${DKEYS.map(d=>{const ks=t.skills.filter(k=>SKILLS[k][0]===d);return `<tr class="dh"><th class="n">${DOMAINS[d].name}</th>${studs.map(x=>cell(x.st.dom[d])).join("")}${cell(A.dom[d])}<td>${A.dom[d+"_d"].lo||""}</td></tr>`+ks.map(k=>`<tr><td class="n">${esc(SKILLS[k][1])}</td>${studs.map(x=>cell(x.st.sk[k])).join("")}${cell(A.sk[k].p)}<td>${A.sk[k].lo||""}</td></tr>`).join("")}).join("")}</table>
+   <h2>סיכום כיתתי: כמה תלמידים הצליחו בכל מיומנות</h2><table><tr><th class="n">מיומנות</th><th>שולטים (75%+)</th><th>שליטה חלקית</th><th>לא שולטים</th><th>ממוצע</th></tr>
+   ${DKEYS.map(d=>{const ks=t.skills.filter(k=>SKILLS[k][0]===d);const f=o=>`<td class="hi">${o.hi} מתוך ${o.n} (${o.n?Math.round(o.hi/o.n*100):0}%)</td><td class="mid">${o.mid} (${o.n?Math.round(o.mid/o.n*100):0}%)</td><td class="lo">${o.lo} (${o.n?Math.round(o.lo/o.n*100):0}%)</td>`;
+     return `<tr class="dh"><th class="n">${DOMAINS[d].name}</th>${f(A.dom[d+"_d"])}${cell(A.dom[d])}</tr>`+ks.map(k=>`<tr><td class="n">${esc(SKILLS[k][1])}</td>${f(A.sk[k])}${cell(A.sk[k].p)}</tr>`).join("")}).join("")}</table>
+   <h2>קבוצות לימוד לפי מיומנות</h2><table><tr><th class="n">מיומנות</th><th>ממוצע</th><th class="n">לא שולטים</th><th class="n">שליטה חלקית</th><th class="n">מה ללמד</th></tr>
+   ${t.skills.filter(k=>A.sk[k].p!=null).sort((a,b)=>A.sk[a].p-A.sk[b].p).map(k=>`<tr><td class="n"><b>${esc(SKILLS[k][1])}</b></td>${cell(A.sk[k].p)}<td class="n">${studs.filter(x=>x.st.sk[k]!=null&&x.st.sk[k]<50).map(x=>esc(x.s.name)).join(", ")}</td><td class="n">${studs.filter(x=>x.st.sk[k]!=null&&x.st.sk[k]>=50&&x.st.sk[k]<75).map(x=>esc(x.s.name)).join(", ")}</td><td class="n">${esc(SKILLS[k][2])}</td></tr>`).join("")}</table>`;
+  await saveFile(`דוח-כיתה-${c.name}.html`,repDoc("דוח כיתה "+c.name,body));
+}
+async function exportBackup(){
+  const c=cls();const data={app:"mahvan-math",version:2,exportedAt:new Date().toISOString(),class:{name:c.name,clsGrade:c.clsGrade||"",test:testKey(c)},students:sortedStudents().map(s=>({name:s.name,scores:s.scores||{},note:s.note||""}))};
+  await saveFile(`גיבוי-${c.name}.json`,JSON.stringify(data,null,1));
+}
+async function restoreBackup(file){
+  try{const d=JSON.parse(await file.text());if(d.app!=="mahvan-math"||!d.class||!Array.isArray(d.students))throw 0;
+    const id=uid();const test=TESTS[d.class.test]?d.class.test:"g3";
+    await S.backend.saveClass({id,name:String(d.class.name||"כיתה")+" (משוחזר)",clsGrade:String(d.class.clsGrade||""),test,createdAt:Date.now()});openClass(id);
+    for(const s of d.students){const scores={};for(const [k,v] of Object.entries(s.scores||{}))if(VALID.includes(v))scores[k]=v;
+      await S.backend.saveStudent(id,{id:uid(),name:String(s.name||"").slice(0,120),scores,note:String(s.note||"").slice(0,5000),createdAt:Date.now()})}
+    toast(`שוחזרו ${d.students.length} תלמידים`)}catch(e){toast("הקובץ אינו קובץ גיבוי תקין של המחוון")}
+}
+
+/* ---------------- password gate ---------------- */
+const PASS="1111";
+function unlocked(){try{return sessionStorage.getItem("mahvan-ok")==="1"}catch(e){return false}}
+function unlock(){
+  const inp=$("#lockPass");if(inp.value===PASS){try{sessionStorage.setItem("mahvan-ok","1")}catch(e){}$("#lock").hidden=true;$("#app").hidden=false;boot()}
+  else{$("#lockErr").hidden=false;inp.value="";inp.focus()}
+}
+if(unlocked()){$("#lock").hidden=true;$("#app").hidden=false;boot()}else{$("#lockPass").focus()}
+</script>
+
+</body>
+</html>
