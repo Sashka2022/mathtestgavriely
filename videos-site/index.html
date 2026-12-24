@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>סרטוני חשבון</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146c70'/%3E%3Cpath d='M12 8l12 8-12 8z' fill='%23f2a93b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<meta name="description" content="סרטוני הסבר קצרים בחשבון לתלמידים ולמורים, בעברית עם כתוביות ברוסית."><meta property="og:title" content="סרטוני חשבון"><meta property="og:description" content="הסברים קצרים בעברית, כתוביות בעברית וברוסית"><style>
+:root{color-scheme:dark;--g:#0f5357;--deep:#0a3f47;--ink:#fbf5e9;--soft:#bfe6dc;--cream:#fbf5e9;--navy:#17324a;--teal:#146c70;--amb:#f2a93b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--ink);font:16px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit}
+button,.b{min-height:44px;border:0;border-radius:12px;padding:8px 18px;background:var(--cream);color:var(--navy);font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.q,.b.q{background:#0a3f47;color:var(--ink)}button.a{background:var(--amb)}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px}[hidden]{display:none!important}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.hero{background:linear-gradient(135deg,#1b7d7f,#11595d 55%,#0a3f47);position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#fff1 0 1px,#0000 1px 44px),repeating-linear-gradient(90deg,#fff1 0 1px,#0000 1px 44px);opacity:.6;pointer-events:none}
+.hero .in{position:relative}h1{font-size:clamp(36px,6vw,60px);line-height:1.05}.ru{color:var(--soft)}
+.hero .ru{font-size:clamp(20px,3vw,28px);font-weight:500;margin-top:6px}.hero .lead{max-width:56ch;margin-top:14px;font-size:18px}
+.path{display:flex;flex-wrap:wrap;gap:22px 26px;margin-top:30px}.path section{display:grid;gap:10px}.path h2{font-size:17px;font-weight:500}
+.path div{display:flex;gap:10px;flex-wrap:wrap}
+.tile{display:grid;place-items:center;width:68px;height:82px;border-radius:12px;padding:0;font-size:38px;font-weight:700;color:var(--navy);background:linear-gradient(#fff,var(--cream));box-shadow:0 7px 0 #d9c9a6,0 14px 8px -2px #041e2259;transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}.tile[aria-current=true]{background:linear-gradient(#f9d08f,var(--amb));box-shadow:0 7px 0 #b87318,0 14px 8px -2px #041e2259}
+#play{background:var(--deep)}#play .in{display:grid;gap:18px}video,iframe{border:0;width:100%;aspect-ratio:16/9;background:#062a30;border-radius:16px;display:block}
+#play .b.q{background:var(--teal)}#pr{text-align:right}.info{display:grid;gap:4px}.info h2{font-size:clamp(24px,3.6vw,34px);line-height:1.15}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:8px}
+input,select,textarea{width:100%;min-height:46px;font-size:16px;border:2px solid #7dbfb0;border-radius:12px;background:var(--cream);color:var(--navy);padding:9px 14px;color-scheme:light}
+#find{max-width:340px}.topic{margin-top:30px}.topic>h2{font-size:26px;margin-bottom:14px}.topic>h2 span{font-weight:400;font-size:20px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.card{background:var(--cream);color:var(--navy);border-radius:16px;overflow:hidden;box-shadow:0 7px 0 #d9c9a6;display:flex;flex-direction:column}
+.card a{color:inherit;text-decoration:none;display:block}.pic{position:relative;aspect-ratio:16/9;background:#146c70}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic b{position:absolute;inset-inline-end:10px;top:10px;background:#062a30;color:#fff;border-radius:8px;padding:1px 9px;font-size:14px;font-weight:500}
+.card .t{padding:14px 16px 6px}.card h3{font-size:19px;line-height:1.25}.card .t p{font-size:15px}.card .t .r{color:var(--teal);font-weight:500;text-align:right}
+.card .row{padding:8px 12px 14px;margin-top:auto}.card button{background:#dff0ea;padding:6px 14px;font-size:15px}
+.help{background:var(--cream);color:var(--navy)}.help .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px}.help h2{font-size:24px;margin-bottom:8px}.help ul{margin:0;padding-inline-start:20px;display:grid;gap:7px}
+footer{background:var(--deep);font-size:15px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:#fff;color:var(--navy);color-scheme:light}dialog::backdrop{background:#041e22c0}
+dialog form{padding:22px;display:grid;gap:14px}dialog label{display:grid;gap:5px;font-weight:500}dialog small{font-weight:400;color:#3f5a6c}
+#msg{font-weight:500}#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--amb);color:var(--navy);border-radius:12px;padding:12px 20px;font-weight:500;z-index:9}
+@media(max-width:600px){.tile{width:56px;height:68px;font-size:31px}#find{max-width:none}.path{gap:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style></head><body>
+<header class="band hero"><div class="in"><h1>סרטוני חשבון</h1><p class="ru" lang="ru" dir="ltr" style="text-align:right">Видеоуроки по математике</p><p class="lead">הסברים קצרים לתלמידים ולמורים. קריינות בעברית, כתוביות בעברית וברוסית. לוחצים על מספר ומתחילים לצפות.</p><nav class="path" id="path" aria-label="כל הסרטונים"></nav></div></header>
+<section class="band" id="play" hidden><div class="in"><video id="vid" controls playsinline preload="metadata"></video><iframe id="fra" hidden title="סרטון" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><div class="info"><h2 id="pt"></h2><p class="ru" id="pr" lang="ru" dir="auto" style="font-size:20px;font-weight:500"></p><p id="pd"></p></div><div class="row" id="pb"></div></div></section>
+<main class="band"><div class="in"><div class="bar"><h2 style="font-size:26px">כל הסרטונים</h2><input id="find" type="search" placeholder="חיפוש · Поиск" aria-label="חיפוש סרטון"></div><div id="list"></div></div></main>
+<section class="band help"><div class="in"><div><h2>לתלמידים</h2><ul><li>צופים בסרטון עד התרגיל לניסיון עצמי.</li><li>עוצרים, פותרים במחברת, וממשיכים לפתרון.</li><li>לא הבנתם? חוזרים אחורה וצופים שוב.</li></ul></div><div><h2>למורים</h2><ul><li>״העתקת קישור״ נותנת קישור ישיר לסרטון אחד, מתאים לקבוצת הכיתה.</li><li>בכל סרטון של מפגש יש תרגיל אחד לניסיון עצמי עם זמן לחשיבה.</li><li>ליד הסרטון רשומים עמודי התרגול בחוברת.</li></ul></div><div lang="ru" dir="ltr"><h2>Для учеников</h2><ul><li>Смотри видео до задания для самостоятельной работы.</li><li>Поставь на паузу, реши в тетради и проверь себя.</li><li>Что-то непонятно? Посмотри ещё раз.</li></ul></div></div></section>
+<footer class="band" style="padding-block:20px"><div class="in">הקריינות בסרטוני המפגשים היא קול סינתטי.</div></footer>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),D={videos:[]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mmss=s=>s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
+const topics=()=>[...new Set(D.videos.map(v=>v.t))];
+const ruT=t=>D.videos.find(v=>v.t===t&&v.tr)?.tr||'';
+const web=v=>/^https:\/\//.test(v.v||'');
+const emb=v=>{const u=v.v||'';let m=u.match(/^https:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);if(m)return'https://www.youtube-nocookie.com/embed/'+m[1];m=u.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);return m?'https://drive.google.com/file/d/'+m[1]+'/preview':''};
+const file=v=>!web(v)||/\.(mp4|webm)($|\?)/i.test(v.v);
+let cur=null;
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)};
+const link=v=>location.href.split(/[?#]/)[0]+'#'+v.id;
+async function copy(v){const u=link(v);try{await navigator.clipboard.writeText(u);toast('הקישור הועתק')}catch{toast(u)}}
+function path(){$('path').innerHTML=topics().map(t=>`<section><h2>${esc(t)}</h2><div>${D.videos.filter(v=>v.t===t).map(v=>`<a class="b tile" href="#${v.id}" data-i="${v.id}" aria-label="${esc(v.he)}" title="${esc(v.he)}" ${cur===v.id?'aria-current="true"':''}>${esc(v.n||'▶')}</a>`).join('')}</div></section>`).join('')}
+function list(){const q=$('find').value.trim().toLowerCase();const hit=v=>!q||[v.he,v.ru,v.t,v.tr,v.d].join(' ').toLowerCase().includes(q);
+ $('list').innerHTML=topics().map(t=>{const vs=D.videos.filter(v=>v.t===t&&hit(v));return vs.length?`<section class="topic"><h2>${esc(t)} <span lang="ru">${esc(ruT(t))}</span></h2><div class="grid">${vs.map(v=>`<article class="card"><a href="#${v.id}" data-i="${v.id}"><div class="pic">${v.p?`<img loading="lazy" alt="" src="${esc(v.p)}">`:''}${v.s?`<b>${mmss(v.s)}</b>`:''}</div><div class="t"><h3>${esc(v.he)}</h3><p class="r" lang="ru" dir="auto">${esc(v.ru)}</p><p>${esc(v.d)}</p></div></a><div class="row"><button data-c="${v.id}">העתקת קישור</button></div></article>`).join('')}</div></section>`:''}).join('')||'<p>לא נמצא סרטון מתאים. Ничего не найдено.</p>'}
+function show(scroll){const id=location.hash.slice(1),i=D.videos.findIndex(v=>v.id===id),v=D.videos[i],vd=$('vid');
+ cur=v?id:null;path();$('play').hidden=!v;const fr=$('fra');if(!v){vd.pause();fr.removeAttribute('src');return}const e=emb(v);fr.hidden=!e;if(e){if(fr.getAttribute('src')!==e)fr.src=e}else fr.removeAttribute('src');
+ vd.hidden=!file(v);if(file(v)){if(vd.getAttribute('src')!==v.v){vd.src=v.v;if(v.p)vd.poster=v.p;else vd.removeAttribute('poster')}}else{vd.pause();vd.removeAttribute('src')}
+ $('pt').textContent=v.he;$('pr').textContent=v.ru||'';$('pd').textContent=[v.d,v.pg&&'תרגול: עמודים '+v.pg+' בחוברת.'].filter(Boolean).join(' ');
+ const a=D.videos[i-1],b=D.videos[i+1];$('pb').innerHTML=(web(v)&&!file(v)&&!emb(v)?`<a class="b" style="background:var(--amb)" href="${esc(v.v)}" target="_blank" rel="noopener">פתיחת הסרטון</a>`:'')+`<button data-c="${v.id}">העתקת קישור</button>`+(a?`<a class="b q" href="#${a.id}" data-i="${a.id}">הקודם: ${esc(a.he)}</a>`:'')+(b?`<a class="b q" href="#${b.id}" data-i="${b.id}">הבא: ${esc(b.he)}</a>`:'');
+ if(scroll)$('play').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+addEventListener('hashchange',()=>show(true));
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),l=e.target.closest('[data-i]');if(c)copy(D.videos.find(v=>v.id===c.dataset.c));else if(l&&location.hash==='#'+l.dataset.i){e.preventDefault();show(true)}});
+$('find').addEventListener('input',list);
+fetch('videos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{D.videos=a;list();show(!!location.hash.slice(1))}).catch(()=>{$('list').textContent='הסרטונים לא נטענו. רעננו את הדף.'});
+}
+</script></body></html>

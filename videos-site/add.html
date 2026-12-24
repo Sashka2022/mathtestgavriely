@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>הוספת סרטון</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23146c70'/%3E%3Cpath d='M12 8l12 8-12 8z' fill='%23f2a93b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<meta name="robots" content="noindex"><style>
+:root{color-scheme:dark;--g:#0f5357;--deep:#0a3f47;--ink:#fbf5e9;--soft:#bfe6dc;--cream:#fbf5e9;--navy:#17324a;--teal:#146c70;--amb:#f2a93b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g);color:var(--ink);font:16px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit}
+button,.b{min-height:44px;border:0;border-radius:12px;padding:8px 18px;background:var(--cream);color:var(--navy);font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.q,.b.q{background:#0a3f47;color:var(--ink)}button.a{background:var(--amb)}
+:focus-visible{outline:3px solid var(--amb);outline-offset:3px}[hidden]{display:none!important}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.hero{background:linear-gradient(135deg,#1b7d7f,#11595d 55%,#0a3f47);position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#fff1 0 1px,#0000 1px 44px),repeating-linear-gradient(90deg,#fff1 0 1px,#0000 1px 44px);opacity:.6;pointer-events:none}
+.hero .in{position:relative}h1{font-size:clamp(36px,6vw,60px);line-height:1.05}.ru{color:var(--soft)}
+.hero .ru{font-size:clamp(20px,3vw,28px);font-weight:500;margin-top:6px}.hero .lead{max-width:56ch;margin-top:14px;font-size:18px}
+.path{display:flex;flex-wrap:wrap;gap:22px 26px;margin-top:30px}.path section{display:grid;gap:10px}.path h2{font-size:17px;font-weight:500}
+.path div{display:flex;gap:10px;flex-wrap:wrap}
+.tile{display:grid;place-items:center;width:68px;height:82px;border-radius:12px;padding:0;font-size:38px;font-weight:700;color:var(--navy);background:linear-gradient(#fff,var(--cream));box-shadow:0 7px 0 #d9c9a6,0 14px 8px -2px #041e2259;transition:transform .15s}
+.tile:hover{transform:translateY(-4px)}.tile[aria-current=true]{background:linear-gradient(#f9d08f,var(--amb));box-shadow:0 7px 0 #b87318,0 14px 8px -2px #041e2259}
+#play{background:var(--deep)}#play .in{display:grid;gap:18px}video,iframe{border:0;width:100%;aspect-ratio:16/9;background:#062a30;border-radius:16px;display:block}
+#play .b.q{background:var(--teal)}#pr{text-align:right}.info{display:grid;gap:4px}.info h2{font-size:clamp(24px,3.6vw,34px);line-height:1.15}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:8px}
+input,select,textarea{width:100%;min-height:46px;font-size:16px;border:2px solid #7dbfb0;border-radius:12px;background:var(--cream);color:var(--navy);padding:9px 14px;color-scheme:light}
+#find{max-width:340px}.topic{margin-top:30px}.topic>h2{font-size:26px;margin-bottom:14px}.topic>h2 span{font-weight:400;font-size:20px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.card{background:var(--cream);color:var(--navy);border-radius:16px;overflow:hidden;box-shadow:0 7px 0 #d9c9a6;display:flex;flex-direction:column}
+.card a{color:inherit;text-decoration:none;display:block}.pic{position:relative;aspect-ratio:16/9;background:#146c70}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic b{position:absolute;inset-inline-end:10px;top:10px;background:#062a30;color:#fff;border-radius:8px;padding:1px 9px;font-size:14px;font-weight:500}
+.card .t{padding:14px 16px 6px}.card h3{font-size:19px;line-height:1.25}.card .t p{font-size:15px}.card .t .r{color:var(--teal);font-weight:500;text-align:right}
+.card .row{padding:8px 12px 14px;margin-top:auto}.card button{background:#dff0ea;padding:6px 14px;font-size:15px}
+.help{background:var(--cream);color:var(--navy)}.help .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px}.help h2{font-size:24px;margin-bottom:8px}.help ul{margin:0;padding-inline-start:20px;display:grid;gap:7px}
+footer{background:var(--deep);font-size:15px}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);background:#fff;color:var(--navy);color-scheme:light}dialog::backdrop{background:#041e22c0}
+dialog form{padding:22px;display:grid;gap:14px}dialog label{display:grid;gap:5px;font-weight:500}dialog small{font-weight:400;color:#3f5a6c}
+#msg{font-weight:500}#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--amb);color:var(--navy);border-radius:12px;padding:12px 20px;font-weight:500;z-index:9}
+@media(max-width:600px){.tile{width:56px;height:68px;font-size:31px}#find{max-width:none}.path{gap:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.w{max-width:680px;margin:auto;display:grid;gap:18px}.w label{display:grid;gap:5px}.w small{color:var(--soft)}ol{padding-inline-start:22px;display:grid;gap:8px}ol a{color:var(--amb)}</style></head><body><main class="band"><div class="w"><h1 style="font-size:36px">הוספת סרטון</h1>
+<p>העמוד מכין את הרשימה המעודכנת. את השמירה עושים ב־GitHub, ורק בעל החשבון יכול לשמור.</p>
+<label>קישור לסרטון, או שם הקובץ<input id="v" dir="ltr" placeholder="https://youtu.be/…"><small>קובץ מעלים קודם לתיקיית videos (<a id="up" style="color:var(--amb)" target="_blank" rel="noopener">העלאה</a>, עד 25MB, שם באנגלית), וכותבים כאן את שמו, למשל fractions.mp4</small></label>
+<label>שם הסרטון<input id="he"></label><label>שם ברוסית (לא חובה)<input id="ru" dir="auto"></label><label>נושא<input id="t" list="tp"><datalist id="tp"></datalist></label><label>תיאור קצר (לא חובה)<input id="d"></label>
+<div class="row"><button class="a" id="go">העתקת הרשימה המעודכנת</button></div><p id="m" role="status"></p>
+<ol id="st" hidden><li><a id="ed" target="_blank" rel="noopener">פותחים את הרשימה ב־GitHub</a></li><li>מוחקים את כל הטקסט ומדביקים את מה שהועתק.</li><li>לוחצים Commit changes. אחרי דקה או שתיים הסרטון באתר.</li></ol>
+<textarea id="o" rows="6" dir="ltr" hidden readonly></textarea><a class="b q" href="./">חזרה לאתר</a></div></main><script>{const $=i=>document.getElementById(i),R='https://github.com/Sashka2022/mathtestgavriely',P='videos-site/';let A=[];
+$('up').href=R+'/upload/main/'+P+'videos';$('ed').href=R+'/edit/main/'+P+'videos.json';
+fetch('videos.json',{cache:'no-store'}).then(r=>r.json()).then(a=>{A=a;for(const t of new Set(a.map(v=>v.t))){const o=document.createElement('option');o.value=t;$('tp').append(o)}}).catch(()=>$('m').textContent='הרשימה לא נטענה. רעננו את הדף.');
+$('go').onclick=async()=>{const g=i=>$(i).value.trim();if(!A.length)return;if(!g('v')||!g('he')||!g('t')){$('m').textContent='צריך קישור או קובץ, שם ונושא.';return}let u=g('v');if(!/^https:\/\//.test(u))u='videos/'+u.replace(/^videos\//,'');const n={id:'v'+Date.now().toString(36),n:'',t:g('t'),tr:A.find(v=>v.t===g('t'))?.tr||'',he:g('he'),ru:g('ru'),d:g('d'),pg:'',s:0,v:u,p:''};const L=[...A];let at=-1;L.forEach((q,i)=>{if(q.t===n.t)at=i});at<0?L.push(n):L.splice(at+1,0,n);const o=JSON.stringify(L,null,1);$('st').hidden=false;try{await navigator.clipboard.writeText(o);$('m').textContent='הועתק. עכשיו שלושה צעדים:'}catch{$('o').hidden=false;$('o').value=o;$('o').select();$('m').textContent='העתיקו את הטקסט שלמטה, ואז:'}}}</script></body></html>
